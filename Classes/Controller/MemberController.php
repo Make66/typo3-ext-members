@@ -8,6 +8,7 @@ use Psr\Http\Message\ResponseInterface;
 use TYPO3\CMS\Extbase\Annotation\IgnoreValidation;
 use TYPO3\CMS\Extbase\Mvc\Controller\ActionController;
 use TYPO3\CMS\Extbase\Persistence\ObjectStorage;
+use TYPO3\CMS\Extbase\Service\ImageService;
 use Taketool\Members\Domain\Model\Member;
 use Taketool\Members\Domain\Repository\MemberRepository;
 
@@ -16,8 +17,10 @@ class MemberController extends ActionController
     /** @var array<string, mixed> */
     private array $siteSettings = [];
 
-    public function __construct(private readonly MemberRepository $memberRepository)
-    {
+    public function __construct(
+        private readonly MemberRepository $memberRepository,
+        private readonly ImageService $imageService,
+    ) {
     }
 
     protected function initializeAction(): void
@@ -29,7 +32,7 @@ class MemberController extends ActionController
     public function indexAction(): ResponseInterface
     {
         $storagePid = (int)($this->siteSettings['feUsersStoragePid'] ?? 0);
-        $detailPid = (int)($this->siteSettings['detailPid'] ?? 0);
+        $detailPid = (int)($this->settings['detailPid'] ?? 0) ?: (int)($this->siteSettings['detailPid'] ?? 0);
         $members = $this->memberRepository->findAllInStorage($storagePid);
 
         $uriBuilder = $this->uriBuilder->reset()->setTargetPageUid($detailPid);
@@ -56,6 +59,7 @@ class MemberController extends ActionController
                 'teachingProjectLink' => $member->getTeachingProjectLink(),
                 'austausch' => $member->getAustausch(),
                 'gender' => $member->getGender(),
+                'imageUrl' => $this->imageUrl($member->getImage()),
                 'degreeProgramIds' => $this->categoryIds($member->getDegreeProgram()),
                 'areasOfTeachingIds' => $this->categoryIds($member->getAreasOfTeaching()),
                 'expertiseIds' => $this->categoryIds($member->getExpertise()),
@@ -82,6 +86,26 @@ class MemberController extends ActionController
     {
         $this->view->assign('member', $member);
         return $this->htmlResponse();
+    }
+
+    private function imageUrl(ObjectStorage $image): ?string
+    {
+        $image->rewind();
+        if (!$image->valid()) {
+            return null;
+        }
+
+        /** @var \TYPO3\CMS\Extbase\Domain\Model\FileReference $fileReference */
+        $fileReference = $image->current();
+        try {
+            $processedImage = $this->imageService->applyProcessingInstructions(
+                $fileReference->getOriginalResource(),
+                ['width' => '240c', 'height' => '240c']
+            );
+            return $this->imageService->getImageUri($processedImage, true);
+        } catch (\Throwable) {
+            return null;
+        }
     }
 
     /** @return int[] */

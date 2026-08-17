@@ -22,6 +22,10 @@
                 <source>General</source>
                 <target>Allgemein</target>
             </trans-unit>
+            <trans-unit id="flexform.detailPid">
+                <source>Single view page (overrides the site's default detail page)</source>
+                <target>Detailseite (überschreibt die Standard-Detailseite der Site)</target>
+            </trans-unit>
             <trans-unit id="flexform.showGenderFilter">
                 <source>Show gender filter</source>
                 <target>Geschlechterfilter anzeigen</target>

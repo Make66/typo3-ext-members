@@ -21,6 +21,9 @@
             <trans-unit id="flexform.sheet.general">
                 <source>General</source>
             </trans-unit>
+            <trans-unit id="flexform.detailPid">
+                <source>Single view page (overrides the site's default detail page)</source>
+            </trans-unit>
             <trans-unit id="flexform.showGenderFilter">
                 <source>Show gender filter</source>
             </trans-unit>

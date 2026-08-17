@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace Taketool\Members\Domain\Model;
 
 use TYPO3\CMS\Extbase\Domain\Model\Category;
+use TYPO3\CMS\Extbase\Domain\Model\FileReference;
 use TYPO3\CMS\Extbase\DomainObject\AbstractEntity;
 use TYPO3\CMS\Extbase\Persistence\ObjectStorage;
 
@@ -47,6 +48,9 @@ class Member extends AbstractEntity
 
     protected string $gender = '';
 
+    /** @var ObjectStorage<FileReference> */
+    protected ObjectStorage $image;
+
     /** @var ObjectStorage<Category> */
     protected ObjectStorage $degreeProgram;
 
@@ -58,9 +62,24 @@ class Member extends AbstractEntity
 
     public function __construct()
     {
-        $this->degreeProgram = new ObjectStorage();
-        $this->areasOfTeaching = new ObjectStorage();
-        $this->expertise = new ObjectStorage();
+        $this->initializeObject();
+    }
+
+    /**
+     * Extbase does NOT call the constructor when reconstituting an existing
+     * fe_users record from the database (DataMapper::createEmptyObject()
+     * deliberately skips it) - it calls initializeObject() instead, if present.
+     * The ObjectStorage properties must be initialized here, not only in
+     * __construct(), or every getter on a loaded Member throws "must not be
+     * accessed before initialization" (same reason EXT:coaches' User model
+     * does this in initializeObject() rather than __construct()).
+     */
+    public function initializeObject(): void
+    {
+        $this->image ??= new ObjectStorage();
+        $this->degreeProgram ??= new ObjectStorage();
+        $this->areasOfTeaching ??= new ObjectStorage();
+        $this->expertise ??= new ObjectStorage();
     }
 
     public function getUsername(): string
@@ -211,6 +230,18 @@ class Member extends AbstractEntity
     public function setGender(string $gender): void
     {
         $this->gender = $gender;
+    }
+
+    /** @return ObjectStorage<FileReference> */
+    public function getImage(): ObjectStorage
+    {
+        return $this->image;
+    }
+
+    /** @param ObjectStorage<FileReference> $image */
+    public function setImage(ObjectStorage $image): void
+    {
+        $this->image = $image;
     }
 
     /** @return ObjectStorage<Category> */

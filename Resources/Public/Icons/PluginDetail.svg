@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN" "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
+<svg xmlns="http://www.w3.org/2000/svg" xml:space="preserve" width="100%" height="100%" version="1.1"
+     style="shape-rendering:geometricPrecision; text-rendering:geometricPrecision; image-rendering:optimizeQuality; fill-rule:evenodd; clip-rule:evenodd"
+     viewBox="0 0 20000 20000"
+     xmlns:xlink="http://www.w3.org/1999/xlink">
+ <defs>
+  <style type="text/css">
+   <![CDATA[
+    .fil0 {fill:none; stroke:#A82328; stroke-width:900; stroke-linejoin:round}
+    .fil1 {fill:#A82328}
+   ]]>
+  </style>
+ </defs>
+    <g id="Ebene_x0020_1">
+  <metadata id="CorelCorpID_0Corel-Layer"/>
+        <rect class="fil0" x="1450" y="1450" width="17100" height="17100" rx="1600" ry="1600"/>
+        <circle class="fil1" cx="10000" cy="7900" r="2500"/>
+        <path class="fil1"
+              d="M10000 11300c-2980,0 -5400,2450 -5400,5470l0 1230 10800 0 0 -1230c0,-3020 -2420,-5470 -5400,-5470z"/>
+ </g>
+</svg>

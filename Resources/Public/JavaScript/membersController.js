@@ -61,9 +61,13 @@
         card.dataset.gender = member.gender || '';
 
         var subtitle = [member.role, member.institut || member.highschool].filter(Boolean).join(' – ');
+        var image = member.imageUrl
+            ? '<img class="members-card-image" src="' + escapeHtml(member.imageUrl) + '" alt="" loading="lazy" />'
+            : '<span class="members-card-image members-card-image-placeholder" aria-hidden="true"></span>';
 
         card.innerHTML =
             '<a class="members-card-link" href="' + member.showUrl + '">' +
+            image +
             '<h3 class="members-card-name">' + escapeHtml(member.firstName + ' ' + member.lastName) + '</h3>' +
             (subtitle ? '<p class="members-card-subtitle">' + escapeHtml(subtitle) + '</p>' : '') +
             '</a>';

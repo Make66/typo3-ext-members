@@ -20,6 +20,20 @@
     color: inherit;
 }
 
+.members-card-image {
+    display: block;
+    width: 100%;
+    aspect-ratio: 1 / 1;
+    object-fit: cover;
+    border-radius: 0.25rem;
+    margin: 0 0 0.75rem;
+    background-color: rgba(0, 0, 0, 0.06);
+}
+
+.members-card-image-placeholder {
+    width: 100%;
+}
+
 .members-card-name {
     margin: 0 0 0.25rem;
     font-size: 1.1rem;

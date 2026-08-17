@@ -14,7 +14,7 @@ call_user_func(function () {
         'Members',
         'List',
         'LLL:EXT:members/Resources/Private/Language/locallang.xlf:plugin.list.title',
-        null,
+        'members-plugin-list',
         'members',
         'LLL:EXT:members/Resources/Private/Language/locallang.xlf:plugin.list.description'
     );
@@ -24,17 +24,25 @@ call_user_func(function () {
         $listPluginSignature,
         'after:subheader'
     );
+    // CType-based plugins have an empty list_type, so the ds_pointerField
+    // ("list_type,CType") lookup key is "*,<CType>" - NOT "<CType>,list"
+    // (that default $CTypeToMatch='list' is only for old-style list_type
+    // plugins). Matches the pattern every other CType plugin in this vendor
+    // tree uses (e.g. "*,news_pi1", "*,gridelements_pi1").
     ExtensionManagementUtility::addPiFlexFormValue(
-        $listPluginSignature,
-        'FILE:EXT:members/Configuration/FlexForm/MemberList.xml'
+        '*',
+        'FILE:EXT:members/Configuration/FlexForm/MemberList.xml',
+        $listPluginSignature
     );
+    $GLOBALS['TCA']['tt_content']['ctrl']['typeicon_classes'][$listPluginSignature] = 'members-plugin-list';
 
-    ExtensionUtility::registerPlugin(
+    $detailPluginSignature = ExtensionUtility::registerPlugin(
         'Members',
         'Detail',
         'LLL:EXT:members/Resources/Private/Language/locallang.xlf:plugin.detail.title',
-        null,
+        'members-plugin-detail',
         'members',
         'LLL:EXT:members/Resources/Private/Language/locallang.xlf:plugin.detail.description'
     );
+    $GLOBALS['TCA']['tt_content']['ctrl']['typeicon_classes'][$detailPluginSignature] = 'members-plugin-detail';
 });
