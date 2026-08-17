@@ -1,0 +1,52 @@
+categories:
+  members:
+    label: 'Members'
+  members.pages:
+    label: 'Pages'
+    parent: members
+  members.categories:
+    label: 'Categories'
+    parent: members
+
+settings:
+  members.feUsersStoragePid:
+    label: 'fe_users storage folder'
+    description: 'Uid of the sysfolder that stores this site''s fe_users (Member) records'
+    category: members.pages
+    type: int
+    default: 0
+
+  members.sysCategoryStoragePid:
+    label: 'sys_category storage folder'
+    description: 'Uid of the sysfolder that stores this site''s sys_category records for the Members taxonomies'
+    category: members.pages
+    type: int
+    default: 0
+
+  members.detailPid:
+    label: 'Detail page'
+    description: 'Page uid carrying the "MemberDetail" plugin - the link target for list -> detail links'
+    category: members.pages
+    type: int
+    default: 0
+
+  members.degreeProgramParent:
+    label: 'Studiengang: parent category uid'
+    description: 'sys_category uid whose direct children are offered as "Studiengang" filter options'
+    category: members.categories
+    type: int
+    default: 0
+
+  members.areasOfTeachingParent:
+    label: 'Lehrgebiete: parent category uid'
+    description: 'sys_category uid whose direct children are offered as "Lehrgebiete" filter options'
+    category: members.categories
+    type: int
+    default: 0
+
+  members.expertiseParent:
+    label: 'Expertise: parent category uid'
+    description: 'sys_category uid whose direct children are offered as "Expertise" filter options'
+    category: members.categories
+    type: int
+    default: 0

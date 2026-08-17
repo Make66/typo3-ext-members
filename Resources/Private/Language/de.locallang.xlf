@@ -1,0 +1,91 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes" ?>
+<xliff version="1.0">
+    <file source-language="en" target-language="de" datatype="plaintext" original="messages" date="2026-08-17T00:00:00Z" product-name="members">
+        <body>
+            <trans-unit id="plugin.list.title">
+                <source>Members: List</source>
+                <target>Mitglieder: Liste</target>
+            </trans-unit>
+            <trans-unit id="plugin.list.description">
+                <source>Filterable list of members, links to a detail page</source>
+                <target>Filterbare Mitgliederliste, verlinkt auf eine Detailseite</target>
+            </trans-unit>
+            <trans-unit id="plugin.detail.title">
+                <source>Members: Detail</source>
+                <target>Mitglieder: Detail</target>
+            </trans-unit>
+            <trans-unit id="plugin.detail.description">
+                <source>Detail view of a single member - must be placed on the page configured as the site's Members detail page</source>
+                <target>Detailansicht eines einzelnen Mitglieds - muss auf der als Detailseite konfigurierten Seite eingefügt werden</target>
+            </trans-unit>
+            <trans-unit id="flexform.sheet.general">
+                <source>General</source>
+                <target>Allgemein</target>
+            </trans-unit>
+            <trans-unit id="flexform.showGenderFilter">
+                <source>Show gender filter</source>
+                <target>Geschlechterfilter anzeigen</target>
+            </trans-unit>
+            <trans-unit id="filter.name.placeholder">
+                <source>Search by name</source>
+                <target>Suche nach Name</target>
+            </trans-unit>
+            <trans-unit id="filter.degreeProgram.label">
+                <source>Degree Program</source>
+                <target>Studiengang</target>
+            </trans-unit>
+            <trans-unit id="filter.areasOfTeaching.label">
+                <source>Areas of Teaching</source>
+                <target>Lehrgebiete</target>
+            </trans-unit>
+            <trans-unit id="filter.expertise.label">
+                <source>Expertise</source>
+                <target>Expertise</target>
+            </trans-unit>
+            <trans-unit id="filter.gender.female">
+                <source>Female</source>
+                <target>Weiblich</target>
+            </trans-unit>
+            <trans-unit id="filter.gender.male">
+                <source>Male</source>
+                <target>Männlich</target>
+            </trans-unit>
+            <trans-unit id="filter.gender.diverse">
+                <source>Diverse</source>
+                <target>Divers</target>
+            </trans-unit>
+            <trans-unit id="filter.reset">
+                <source>Reset filters</source>
+                <target>Filter zurücksetzen</target>
+            </trans-unit>
+            <trans-unit id="list.empty">
+                <source>No members match the current filter.</source>
+                <target>Keine Mitglieder entsprechen dem aktuellen Filter.</target>
+            </trans-unit>
+            <trans-unit id="show.superpower">
+                <source>Superpower</source>
+                <target>Superpower</target>
+            </trans-unit>
+            <trans-unit id="show.teachingProject">
+                <source>Teaching Project</source>
+                <target>Lehrprojekt</target>
+            </trans-unit>
+            <trans-unit id="show.teachingProjectLink">
+                <source>Learn more</source>
+                <target>Mehr erfahren</target>
+            </trans-unit>
+            <trans-unit id="show.austausch">
+                <source>Exchange</source>
+                <target>Austausch</target>
+            </trans-unit>
+            <trans-unit id="show.linkedin">
+                <source>LinkedIn</source>
+                <target>LinkedIn</target>
+            </trans-unit>
+            <trans-unit id="show.profile">
+                <source>Profile</source>
+                <target>Profil</target>
+            </trans-unit>
+        </body>
+    </file>
+</xliff>

@@ -1,0 +1,8 @@
+## Hide fe_users fields that are not relevant for the Members (Hochschullehre) directory.
+## Auto-loaded by TYPO3 core for every active package (Configuration/page.tsconfig),
+## so this applies instance-wide - see Documentation/Architecture.md.
+TCEFORM.fe_users {
+    company.disabled = 1
+    name.disabled = 1
+    country.disabled = 1
+}

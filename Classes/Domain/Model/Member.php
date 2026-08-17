@@ -1,0 +1,251 @@
+<?php
+
+declare(strict_types=1);
+
+namespace Taketool\Members\Domain\Model;
+
+use TYPO3\CMS\Extbase\Domain\Model\Category;
+use TYPO3\CMS\Extbase\DomainObject\AbstractEntity;
+use TYPO3\CMS\Extbase\Persistence\ObjectStorage;
+
+/**
+ * Represents an fe_users record shown in the Members (Hochschullehre) directory.
+ *
+ * Extends AbstractEntity directly, not Extbase's own FrontendUser model - that
+ * class was removed in TYPO3 v12 (see Documentation/Architecture.md). Only the
+ * fe_users properties this extension actually reads/writes are declared here.
+ */
+class Member extends AbstractEntity
+{
+    protected string $username = '';
+
+    protected string $firstName = '';
+
+    protected string $lastName = '';
+
+    protected string $email = '';
+
+    protected string $highschool = '';
+
+    protected string $institut = '';
+
+    protected string $denomination = '';
+
+    protected string $role = '';
+
+    protected string $linkedin = '';
+
+    protected string $profile = '';
+
+    protected string $superpower = '';
+
+    protected string $teachingProject = '';
+
+    protected string $teachingProjectLink = '';
+
+    protected string $austausch = '';
+
+    protected string $gender = '';
+
+    /** @var ObjectStorage<Category> */
+    protected ObjectStorage $degreeProgram;
+
+    /** @var ObjectStorage<Category> */
+    protected ObjectStorage $areasOfTeaching;
+
+    /** @var ObjectStorage<Category> */
+    protected ObjectStorage $expertise;
+
+    public function __construct()
+    {
+        $this->degreeProgram = new ObjectStorage();
+        $this->areasOfTeaching = new ObjectStorage();
+        $this->expertise = new ObjectStorage();
+    }
+
+    public function getUsername(): string
+    {
+        return $this->username;
+    }
+
+    public function setUsername(string $username): void
+    {
+        $this->username = $username;
+    }
+
+    public function getFirstName(): string
+    {
+        return $this->firstName;
+    }
+
+    public function setFirstName(string $firstName): void
+    {
+        $this->firstName = $firstName;
+    }
+
+    public function getLastName(): string
+    {
+        return $this->lastName;
+    }
+
+    public function setLastName(string $lastName): void
+    {
+        $this->lastName = $lastName;
+    }
+
+    public function getEmail(): string
+    {
+        return $this->email;
+    }
+
+    public function setEmail(string $email): void
+    {
+        $this->email = $email;
+    }
+
+    public function getHighschool(): string
+    {
+        return $this->highschool;
+    }
+
+    public function setHighschool(string $highschool): void
+    {
+        $this->highschool = $highschool;
+    }
+
+    public function getInstitut(): string
+    {
+        return $this->institut;
+    }
+
+    public function setInstitut(string $institut): void
+    {
+        $this->institut = $institut;
+    }
+
+    public function getDenomination(): string
+    {
+        return $this->denomination;
+    }
+
+    public function setDenomination(string $denomination): void
+    {
+        $this->denomination = $denomination;
+    }
+
+    public function getRole(): string
+    {
+        return $this->role;
+    }
+
+    public function setRole(string $role): void
+    {
+        $this->role = $role;
+    }
+
+    public function getLinkedin(): string
+    {
+        return $this->linkedin;
+    }
+
+    public function setLinkedin(string $linkedin): void
+    {
+        $this->linkedin = $linkedin;
+    }
+
+    public function getProfile(): string
+    {
+        return $this->profile;
+    }
+
+    public function setProfile(string $profile): void
+    {
+        $this->profile = $profile;
+    }
+
+    public function getSuperpower(): string
+    {
+        return $this->superpower;
+    }
+
+    public function setSuperpower(string $superpower): void
+    {
+        $this->superpower = $superpower;
+    }
+
+    public function getTeachingProject(): string
+    {
+        return $this->teachingProject;
+    }
+
+    public function setTeachingProject(string $teachingProject): void
+    {
+        $this->teachingProject = $teachingProject;
+    }
+
+    public function getTeachingProjectLink(): string
+    {
+        return $this->teachingProjectLink;
+    }
+
+    public function setTeachingProjectLink(string $teachingProjectLink): void
+    {
+        $this->teachingProjectLink = $teachingProjectLink;
+    }
+
+    public function getAustausch(): string
+    {
+        return $this->austausch;
+    }
+
+    public function setAustausch(string $austausch): void
+    {
+        $this->austausch = $austausch;
+    }
+
+    public function getGender(): string
+    {
+        return $this->gender;
+    }
+
+    public function setGender(string $gender): void
+    {
+        $this->gender = $gender;
+    }
+
+    /** @return ObjectStorage<Category> */
+    public function getDegreeProgram(): ObjectStorage
+    {
+        return $this->degreeProgram;
+    }
+
+    /** @param ObjectStorage<Category> $degreeProgram */
+    public function setDegreeProgram(ObjectStorage $degreeProgram): void
+    {
+        $this->degreeProgram = $degreeProgram;
+    }
+
+    /** @return ObjectStorage<Category> */
+    public function getAreasOfTeaching(): ObjectStorage
+    {
+        return $this->areasOfTeaching;
+    }
+
+    /** @param ObjectStorage<Category> $areasOfTeaching */
+    public function setAreasOfTeaching(ObjectStorage $areasOfTeaching): void
+    {
+        $this->areasOfTeaching = $areasOfTeaching;
+    }
+
+    /** @return ObjectStorage<Category> */
+    public function getExpertise(): ObjectStorage
+    {
+        return $this->expertise;
+    }
+
+    /** @param ObjectStorage<Category> $expertise */
+    public function setExpertise(ObjectStorage $expertise): void
+    {
+        $this->expertise = $expertise;
+    }
+}

@@ -1,0 +1,74 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes" ?>
+<xliff version="1.0">
+    <file source-language="en" datatype="plaintext" original="messages" date="2026-08-17T00:00:00Z" product-name="members">
+        <header>
+            <authorName>Martin Keller</authorName>
+            <authorEmail>martin.keller@taketool.de</authorEmail>
+        </header>
+        <body>
+            <trans-unit id="plugin.list.title">
+                <source>Members: List</source>
+            </trans-unit>
+            <trans-unit id="plugin.list.description">
+                <source>Filterable list of members, links to a detail page</source>
+            </trans-unit>
+            <trans-unit id="plugin.detail.title">
+                <source>Members: Detail</source>
+            </trans-unit>
+            <trans-unit id="plugin.detail.description">
+                <source>Detail view of a single member - must be placed on the page configured as the site's Members detail page</source>
+            </trans-unit>
+            <trans-unit id="flexform.sheet.general">
+                <source>General</source>
+            </trans-unit>
+            <trans-unit id="flexform.showGenderFilter">
+                <source>Show gender filter</source>
+            </trans-unit>
+            <trans-unit id="filter.name.placeholder">
+                <source>Search by name</source>
+            </trans-unit>
+            <trans-unit id="filter.degreeProgram.label">
+                <source>Degree Program</source>
+            </trans-unit>
+            <trans-unit id="filter.areasOfTeaching.label">
+                <source>Areas of Teaching</source>
+            </trans-unit>
+            <trans-unit id="filter.expertise.label">
+                <source>Expertise</source>
+            </trans-unit>
+            <trans-unit id="filter.gender.female">
+                <source>Female</source>
+            </trans-unit>
+            <trans-unit id="filter.gender.male">
+                <source>Male</source>
+            </trans-unit>
+            <trans-unit id="filter.gender.diverse">
+                <source>Diverse</source>
+            </trans-unit>
+            <trans-unit id="filter.reset">
+                <source>Reset filters</source>
+            </trans-unit>
+            <trans-unit id="list.empty">
+                <source>No members match the current filter.</source>
+            </trans-unit>
+            <trans-unit id="show.superpower">
+                <source>Superpower</source>
+            </trans-unit>
+            <trans-unit id="show.teachingProject">
+                <source>Teaching Project</source>
+            </trans-unit>
+            <trans-unit id="show.teachingProjectLink">
+                <source>Learn more</source>
+            </trans-unit>
+            <trans-unit id="show.austausch">
+                <source>Exchange</source>
+            </trans-unit>
+            <trans-unit id="show.linkedin">
+                <source>LinkedIn</source>
+            </trans-unit>
+            <trans-unit id="show.profile">
+                <source>Profile</source>
+            </trans-unit>
+        </body>
+    </file>
+</xliff>

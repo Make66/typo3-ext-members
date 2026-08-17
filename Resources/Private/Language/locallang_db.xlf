@@ -1,0 +1,68 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes" ?>
+<xliff version="1.0">
+    <file source-language="en" datatype="plaintext" original="messages" date="2026-08-17T00:00:00Z" product-name="members">
+        <header>
+            <authorName>Martin Keller</authorName>
+            <authorEmail>martin.keller@taketool.de</authorEmail>
+        </header>
+        <body>
+            <trans-unit id="fe_users.tab.teaching">
+                <source>Higher Education Teaching</source>
+            </trans-unit>
+            <trans-unit id="fe_users.tab.categories">
+                <source>Categories</source>
+            </trans-unit>
+            <trans-unit id="fe_users.tx_members_highschool">
+                <source>University</source>
+            </trans-unit>
+            <trans-unit id="fe_users.tx_members_institut">
+                <source>Institute</source>
+            </trans-unit>
+            <trans-unit id="fe_users.tx_members_denomination">
+                <source>Denomination</source>
+            </trans-unit>
+            <trans-unit id="fe_users.tx_members_role">
+                <source>Role</source>
+            </trans-unit>
+            <trans-unit id="fe_users.tx_members_linkedin">
+                <source>LinkedIn</source>
+            </trans-unit>
+            <trans-unit id="fe_users.tx_members_gender">
+                <source>Gender</source>
+            </trans-unit>
+            <trans-unit id="fe_users.tx_members_gender.female">
+                <source>Female</source>
+            </trans-unit>
+            <trans-unit id="fe_users.tx_members_gender.male">
+                <source>Male</source>
+            </trans-unit>
+            <trans-unit id="fe_users.tx_members_gender.diverse">
+                <source>Diverse</source>
+            </trans-unit>
+            <trans-unit id="fe_users.tx_members_profile">
+                <source>Profile (external link)</source>
+            </trans-unit>
+            <trans-unit id="fe_users.tx_members_superpower">
+                <source>Superpower</source>
+            </trans-unit>
+            <trans-unit id="fe_users.tx_members_teaching_project">
+                <source>Teaching Project</source>
+            </trans-unit>
+            <trans-unit id="fe_users.tx_members_teaching_project_link">
+                <source>Teaching Project Link</source>
+            </trans-unit>
+            <trans-unit id="fe_users.tx_members_austausch">
+                <source>Exchange</source>
+            </trans-unit>
+            <trans-unit id="fe_users.tx_members_degree_program">
+                <source>Degree Program</source>
+            </trans-unit>
+            <trans-unit id="fe_users.tx_members_areas_of_teaching">
+                <source>Areas of Teaching</source>
+            </trans-unit>
+            <trans-unit id="fe_users.tx_members_expertise">
+                <source>Expertise</source>
+            </trans-unit>
+        </body>
+    </file>
+</xliff>

@@ -1,0 +1,200 @@
+<?php
+
+use TYPO3\CMS\Core\Configuration\ExtensionConfiguration;
+use TYPO3\CMS\Core\Utility\ExtensionManagementUtility;
+use TYPO3\CMS\Core\Utility\GeneralUtility;
+
+if (!defined('TYPO3')) {
+    die('Access denied.');
+}
+
+call_user_func(function () {
+    $extConf = GeneralUtility::makeInstance(ExtensionConfiguration::class)->get('members');
+
+    ExtensionManagementUtility::addTCAcolumns('fe_users', [
+        'tx_members_highschool' => [
+            'exclude' => true,
+            'label' => 'LLL:EXT:members/Resources/Private/Language/locallang_db.xlf:fe_users.tx_members_highschool',
+            'config' => [
+                'type' => 'input',
+                'size' => 30,
+                'eval' => 'trim',
+            ],
+        ],
+        'tx_members_institut' => [
+            'exclude' => true,
+            'label' => 'LLL:EXT:members/Resources/Private/Language/locallang_db.xlf:fe_users.tx_members_institut',
+            'config' => [
+                'type' => 'input',
+                'size' => 30,
+                'eval' => 'trim',
+            ],
+        ],
+        'tx_members_denomination' => [
+            'exclude' => true,
+            'label' => 'LLL:EXT:members/Resources/Private/Language/locallang_db.xlf:fe_users.tx_members_denomination',
+            'config' => [
+                'type' => 'input',
+                'size' => 30,
+                'eval' => 'trim',
+            ],
+        ],
+        'tx_members_role' => [
+            'exclude' => true,
+            'label' => 'LLL:EXT:members/Resources/Private/Language/locallang_db.xlf:fe_users.tx_members_role',
+            'config' => [
+                'type' => 'input',
+                'size' => 30,
+                'eval' => 'trim',
+            ],
+        ],
+        'tx_members_linkedin' => [
+            'exclude' => true,
+            'label' => 'LLL:EXT:members/Resources/Private/Language/locallang_db.xlf:fe_users.tx_members_linkedin',
+            'config' => [
+                'type' => 'input',
+                'size' => 30,
+                'eval' => 'trim',
+            ],
+        ],
+        'tx_members_gender' => [
+            'exclude' => true,
+            'label' => 'LLL:EXT:members/Resources/Private/Language/locallang_db.xlf:fe_users.tx_members_gender',
+            'config' => [
+                'type' => 'select',
+                'renderType' => 'selectSingle',
+                'items' => [
+                    ['label' => '', 'value' => ''],
+                    ['label' => 'LLL:EXT:members/Resources/Private/Language/locallang_db.xlf:fe_users.tx_members_gender.female', 'value' => 'female'],
+                    ['label' => 'LLL:EXT:members/Resources/Private/Language/locallang_db.xlf:fe_users.tx_members_gender.male', 'value' => 'male'],
+                    ['label' => 'LLL:EXT:members/Resources/Private/Language/locallang_db.xlf:fe_users.tx_members_gender.diverse', 'value' => 'diverse'],
+                ],
+            ],
+        ],
+        'tx_members_profile' => [
+            'exclude' => true,
+            'label' => 'LLL:EXT:members/Resources/Private/Language/locallang_db.xlf:fe_users.tx_members_profile',
+            'config' => [
+                'type' => 'link',
+                'size' => 30,
+            ],
+        ],
+        'tx_members_superpower' => [
+            'exclude' => true,
+            'label' => 'LLL:EXT:members/Resources/Private/Language/locallang_db.xlf:fe_users.tx_members_superpower',
+            'config' => [
+                'type' => 'text',
+                'rows' => 3,
+                'cols' => 40,
+                'enableRichtext' => false,
+            ],
+        ],
+        'tx_members_teaching_project' => [
+            'exclude' => true,
+            'label' => 'LLL:EXT:members/Resources/Private/Language/locallang_db.xlf:fe_users.tx_members_teaching_project',
+            'config' => [
+                'type' => 'text',
+                'rows' => 3,
+                'cols' => 40,
+                'enableRichtext' => false,
+            ],
+        ],
+        'tx_members_teaching_project_link' => [
+            'exclude' => true,
+            'label' => 'LLL:EXT:members/Resources/Private/Language/locallang_db.xlf:fe_users.tx_members_teaching_project_link',
+            'config' => [
+                'type' => 'link',
+                'size' => 30,
+            ],
+        ],
+        'tx_members_austausch' => [
+            'exclude' => true,
+            'label' => 'LLL:EXT:members/Resources/Private/Language/locallang_db.xlf:fe_users.tx_members_austausch',
+            'config' => [
+                'type' => 'text',
+                'rows' => 3,
+                'cols' => 40,
+                'enableRichtext' => false,
+            ],
+        ],
+
+        // Category taxonomies - kept as compact as possible: no tree header, no
+        // auto-expand, small fixed height. The BE tree-picker root ("startingPoints")
+        // is a single global value from ext_conf_template.txt, not a per-site setting -
+        // see Documentation/Architecture.md for why.
+        'tx_members_degree_program' => [
+            'exclude' => true,
+            'label' => 'LLL:EXT:members/Resources/Private/Language/locallang_db.xlf:fe_users.tx_members_degree_program',
+            'config' => [
+                'type' => 'category',
+                'relationship' => 'oneToMany',
+                'treeConfig' => [
+                    'startingPoints' => (string)($extConf['categoryParentDegreeProgram'] ?? '0'),
+                    'appearance' => [
+                        'showHeader' => false,
+                        'expandAll' => false,
+                    ],
+                ],
+                'size' => 5,
+                'minitems' => 0,
+            ],
+        ],
+        'tx_members_areas_of_teaching' => [
+            'exclude' => true,
+            'label' => 'LLL:EXT:members/Resources/Private/Language/locallang_db.xlf:fe_users.tx_members_areas_of_teaching',
+            'config' => [
+                'type' => 'category',
+                'relationship' => 'oneToMany',
+                'treeConfig' => [
+                    'startingPoints' => (string)($extConf['categoryParentAreasOfTeaching'] ?? '0'),
+                    'appearance' => [
+                        'showHeader' => false,
+                        'expandAll' => false,
+                    ],
+                ],
+                'size' => 5,
+                'minitems' => 0,
+            ],
+        ],
+        'tx_members_expertise' => [
+            'exclude' => true,
+            'label' => 'LLL:EXT:members/Resources/Private/Language/locallang_db.xlf:fe_users.tx_members_expertise',
+            'config' => [
+                'type' => 'category',
+                'relationship' => 'oneToMany',
+                'treeConfig' => [
+                    'startingPoints' => (string)($extConf['categoryParentExpertise'] ?? '0'),
+                    'appearance' => [
+                        'showHeader' => false,
+                        'expandAll' => false,
+                    ],
+                ],
+                'size' => 5,
+                'minitems' => 0,
+            ],
+        ],
+    ]);
+
+    $GLOBALS['TCA']['fe_users']['palettes']['members_identity'] = [
+        'showitem' => 'tx_members_highschool, tx_members_institut, --linebreak--, '
+            . 'tx_members_denomination, tx_members_role, --linebreak--, '
+            . 'tx_members_linkedin, tx_members_gender',
+    ];
+    $GLOBALS['TCA']['fe_users']['palettes']['members_teaching'] = [
+        'showitem' => 'tx_members_profile, --linebreak--, '
+            . 'tx_members_superpower, --linebreak--, '
+            . 'tx_members_teaching_project, tx_members_teaching_project_link, --linebreak--, '
+            . 'tx_members_austausch',
+    ];
+
+    ExtensionManagementUtility::addToAllTCAtypes(
+        'fe_users',
+        '--div--;LLL:EXT:members/Resources/Private/Language/locallang_db.xlf:fe_users.tab.teaching,'
+            . '--palette--;;members_identity,'
+            . '--palette--;;members_teaching,'
+            . '--div--;LLL:EXT:members/Resources/Private/Language/locallang_db.xlf:fe_users.tab.categories,'
+            . 'tx_members_degree_program, tx_members_areas_of_teaching, tx_members_expertise',
+        '',
+        'after:usergroup'
+    );
+});
