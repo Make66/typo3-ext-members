@@ -3,15 +3,14 @@
 <f:section name="content">
     <article class="member-detail">
         <header class="member-detail-header">
-            <h1>{member.firstName} {member.lastName}</h1>
+            <h1><f:if condition="{member.denomination}">
+                <span class="member-detail-denomination">{member.denomination}</span>
+            </f:if>{member.firstName} {member.lastName}</h1>
             <p class="member-detail-meta">
                 <f:if condition="{member.role}"><span>{member.role}</span></f:if>
                 <f:if condition="{member.institut}"><span>{member.institut}</span></f:if>
                 <f:if condition="{member.highschool}"><span>{member.highschool}</span></f:if>
             </p>
-            <f:if condition="{member.denomination}">
-                <p class="member-detail-denomination">{member.denomination}</p>
-            </f:if>
             <p class="member-detail-links">
                 <f:if condition="{member.linkedin}">
                     <a href="{member.linkedin}" target="_blank" rel="noopener noreferrer">
@@ -36,7 +35,7 @@
         <f:if condition="{member.teachingProject}">
             <section class="member-detail-teaching-project">
                 <h2><f:translate key="show.teachingProject" /></h2>
-                <p>{member.teachingProject}</p>
+                <f:format.html>{member.teachingProject}</f:format.html>
                 <f:if condition="{member.teachingProjectLink}">
                     <f:link.typolink parameter="{member.teachingProjectLink}" target="_blank">
                         <f:translate key="show.teachingProjectLink" />
@@ -48,7 +47,7 @@
         <f:if condition="{member.austausch}">
             <section class="member-detail-austausch">
                 <h2><f:translate key="show.austausch" /></h2>
-                <p>{member.austausch}</p>
+                <f:format.html>{member.austausch}</f:format.html>
             </section>
         </f:if>
 

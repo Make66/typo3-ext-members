@@ -5,4 +5,10 @@ TCEFORM.fe_users {
     company.disabled = 1
     name.disabled = 1
     country.disabled = 1
+    title.disabled = 1
+    address.disabled = 1
+    zip.disabled = 1
+    city.disabled = 1
+    fax.disabled = 1
+    www.disabled = 1
 }

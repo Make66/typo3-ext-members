@@ -94,9 +94,10 @@ call_user_func(function () {
             'label' => 'LLL:EXT:members/Resources/Private/Language/locallang_db.xlf:fe_users.tx_members_teaching_project',
             'config' => [
                 'type' => 'text',
-                'rows' => 3,
+                'rows' => 5,
                 'cols' => 40,
-                'enableRichtext' => false,
+                'enableRichtext' => true,
+                'richtextConfiguration' => 'default',
             ],
         ],
         'tx_members_teaching_project_link' => [
@@ -112,9 +113,10 @@ call_user_func(function () {
             'label' => 'LLL:EXT:members/Resources/Private/Language/locallang_db.xlf:fe_users.tx_members_austausch',
             'config' => [
                 'type' => 'text',
-                'rows' => 3,
+                'rows' => 5,
                 'cols' => 40,
-                'enableRichtext' => false,
+                'enableRichtext' => true,
+                'richtextConfiguration' => 'default',
             ],
         ],
 
