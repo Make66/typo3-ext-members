@@ -27,7 +27,14 @@ therefore:
   in a sysfolder outside the site's own page tree, so the default Extbase
   storage-page restriction wouldn't help anyway), and
 - exposes `findAllInStorage(int $storagePid)`, which applies an **explicit**
-  `pid = $storagePid` constraint instead.
+  `pid = $storagePid` constraint instead - and **fails closed** (matches
+  `pid = -1`, i.e. nothing) when `$storagePid <= 0`, rather than falling back
+  to an unfiltered query. This matters because the plugin's TypoScript now
+  auto-loads instance-wide via `ext_localconf.php` (see the "TYPO3 v12
+  fallback" note below) and the CType is globally selectable - any tenant can
+  insert the "Members: List" plugin without configuring
+  `members.feUsersStoragePid`, and must get an empty list, not every other
+  tenant's members.
 
 `MemberController::indexAction()` always calls `findAllInStorage()` with the
 current site's `members.feUsersStoragePid` setting - never a bare `findAll()`.
@@ -49,29 +56,33 @@ Each uses TYPO3's native category-to-record MM relation (`sys_category_record_mm
 keyed by `tablenames='fe_users'` + the field name) - no manual MM table or
 `sys_category.php` override needed, same mechanism `EXT:coaches` relies on.
 
-## The BE category-tree root: a single global value, not per-site
+## The BE category-tree root: per-site via core's `###SITE:...###` placeholder
 
 `treeConfig.startingPoints` (which sys_category subtree the BE editor's tree
-picker shows) is set in `Configuration/TCA/Overrides/fe_users.php` at TCA-build
-time - once per TYPO3 instance, not per request/site. Site Settings (below) are
-resolved per-request from the current site, so they can't drive this value
-directly.
+picker shows) is set in `Configuration/TCA/Overrides/fe_users.php`, but TCA is
+built once per instance, not per request/site - so it can't contain a literal
+per-site uid directly.
 
-Instead, the three parent-category uids are read from `ExtensionConfiguration`
-(`ext_conf_template.txt`: `categoryParentDegreeProgram`,
-`categoryParentAreasOfTeaching`, `categoryParentExpertise`), configured once
-instance-wide via the Extension Manager's "Configure extension" screen.
+Core solves exactly this: `AbstractItemProvider::parseStartingPointsFromSiteConfiguration()`
+(used by the `TcaCategory` FormDataProvider, see
+`vendor/typo3/cms-backend/Classes/Form/FormDataProvider/AbstractItemProvider.php`)
+recognizes a `###SITE:<dot.path>###` placeholder in `startingPoints`, resolves
+the `Site` for the record being edited via `SiteResolving` (`SiteFinder::getSiteByPageId()`
+on the record's pid), and substitutes the value at `$site->getConfiguration()[<dot.path>]`
+- per request, per record, no custom PHP needed. The three category fields use:
 
-**Known limitation, accepted for now:** if a second tenant ever adopts `members`
-with a *different* category subtree, its editors will see the wrong BE
-tree-picker root (still scoped to whichever tenant's uids are configured in
-`ext_conf_template.txt`). The **frontend** filter dropdowns are unaffected by
-this - they're built per-request from the site's own `members.*ParentCategory`
-Site Settings (see below), so visitors always see the correct site's
-categories regardless of the BE limitation. If/when true concurrent multi-tenant
-BE support becomes necessary, replace the ExtensionConfiguration read with a
-FormDataProvider that resolves the site from the record's `pid` and injects the
-matching site's parent-category uid at edit-form-build time.
+```php
+'startingPoints' => '###SITE:settings.members.degreeProgramParent###',
+```
+
+(and `...areasOfTeachingParent###` / `...expertiseParent###`), the exact same
+`settings.members.*` values from the site's `config.yaml` that
+`MemberController` already reads for the frontend filters (see Site Settings
+below) - one value, one source of truth, both BE tree root and FE filtering
+stay in sync automatically. If a site has no `degreeProgramParent` configured,
+the placeholder resolves to an empty string and TYPO3 falls back to
+`startingPoints = [0]` (the whole tree, unrestricted) - a safe, permissive
+default, not a lockout.
 
 ## Site Settings (`Configuration/Sets/Members/`)
 
@@ -93,6 +104,30 @@ declares `dependencies: [taketool/members]` - see `Setup.md`.
 (`plugin.tx_members.view.templateRootPaths`/`layoutRootPaths`) - this file is
 auto-loaded for any site declaring the `taketool/members` Set dependency,
 exactly like `constants.typoscript`/`setup.typoscript` in any other Site Set.
+
+### TYPO3 v12 fallback (no Site Sets)
+
+Site Sets are TYPO3 v13-only; `Configuration/Sets/Members/` (including
+`settings.definitions.yaml`) is silently ignored by a v12 core. For v12,
+`Configuration/TypoScript/constants.typoscript` re-declares the same six
+`members.*` values, and `setup.typoscript` maps them onto
+`plugin.tx_members.settings.*` (in addition to `@import`-ing the Set's
+view-path setup, which works regardless of TYPO3 version since `@import` is
+just a file include).
+
+Both files are loaded instance-wide via `ext_localconf.php`
+(`ExtensionManagementUtility::addTypoScriptConstants()`/`addTypoScriptSetup()`)
+rather than as a selectable classic static template - no per-site "Include
+static (from extensions)" step needed on v12. A tenant overrides the `= 0`
+defaults simply by declaring the same constants again (`members.feUsersStoragePid
+= 5`, ...) in its own root template's constants field; TypoScript constants
+are last-write-wins across the include chain, and the extension's
+`addTypoScriptConstants()` call runs before any site's own root template.
+
+`MemberController::setting()` reads `plugin.tx_members.settings`
+(Extbase/TypoScript, v12) first and falls back to the Site Set's
+`siteSettings` (v13), so the two mechanisms don't conflict - whichever one a
+given site actually has wired up wins.
 
 ## `Configuration/page.tsconfig` - global, not Set-scoped
 

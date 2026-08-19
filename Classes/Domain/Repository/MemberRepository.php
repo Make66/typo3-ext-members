@@ -23,14 +23,15 @@ class MemberRepository extends Repository
      * Every tenant site shares one fe_users table on this multi-tenant instance.
      * Never call findAll() directly - always scope to the current site's
      * members.feUsersStoragePid, or every tenant's members would leak into
-     * each other's listing.
+     * each other's listing. Fails closed (matches nothing) rather than open
+     * when $storagePid isn't configured - the extension's TypoScript now
+     * auto-loads instance-wide (see ext_localconf.php), so an unconfigured
+     * site must render an empty list, not every tenant's members.
      */
     public function findAllInStorage(int $storagePid): QueryResultInterface
     {
         $query = $this->createQuery();
-        if ($storagePid > 0) {
-            $query->matching($query->equals('pid', $storagePid));
-        }
+        $query->matching($query->equals('pid', $storagePid > 0 ? $storagePid : -1));
         return $query->execute();
     }
 }

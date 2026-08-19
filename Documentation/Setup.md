@@ -3,6 +3,19 @@
 Steps to bring a new tenant site (e.g. `hochschullehre`) onto the Members
 directory. See `Architecture.md` for the reasoning behind each mechanism.
 
+**TYPO3 version note:** step 3's `settings:` YAML block works identically on
+TYPO3 v12 and v13 - it's plain Site Configuration (`SiteSettings`), not a v13
+Site Set feature (the `dependencies: [taketool/members]` line *is* v13-only;
+harmless but ignored on v12). Use it on every tenant regardless of version:
+besides the six `members.*` values `MemberController` reads, it's also what
+drives the BE category tree-picker's mount point per taxonomy (step 5/6 -
+see "The BE category-tree root" in `Architecture.md`), which only reads site
+configuration, not TypoScript. A TYPO3 v12 site can additionally override any
+of the six values via classic TypoScript constants
+(`Configuration/TypoScript/constants.typoscript`, auto-loaded instance-wide -
+see `Architecture.md`), but that only affects frontend rendering, not the BE
+tree-picker mount point.
+
 ## 1. Install the extension
 
 ```
@@ -16,18 +29,7 @@ composer update taketool/members
 TYPO3 Backend → Admin Tools → Maintenance → "Analyze Database Structure" →
 apply the new `fe_users.tx_members_*` columns.
 
-## 3. Configure the global BE category-tree roots (once per instance)
-
-Backend → Admin Tools → Settings → Extension Configuration → `members` →
-set `categoryParentDegreeProgram`, `categoryParentAreasOfTeaching`,
-`categoryParentExpertise` to the sys_category uids that should act as BE
-tree-picker roots for the three taxonomy fields in the fe_users edit form.
-
-This is a single global value for the whole instance - see the "Known
-limitation" note in `Architecture.md` if more than one tenant will use this
-extension concurrently with different category subtrees.
-
-## 4. Opt the tenant site into the Members Site Set
+## 3. Configure the tenant site's settings
 
 Add to `config/sites/hochschullehre/config.yaml`:
 
@@ -44,21 +46,24 @@ settings:
     expertiseParent: <sys_category uid - "Expertise" parent>
 ```
 
-Without this, the plugin's Fluid template paths won't resolve (they come from
-the Set's `setup.typoscript`) and every `members.*` setting read by the
-controller falls back to `0`/empty.
+Without this, every `members.*` setting read by the controller and the BE
+category tree-picker falls back to `0`/empty/unrestricted - the Fluid
+template paths themselves resolve regardless (they're auto-loaded
+instance-wide, see `Architecture.md`), but the plugin would render an empty
+list and the BE category fields would show the whole (unscoped) tree.
 
-## 5. Create the page structure
+## 4. Create the page structure
 
-- A sysfolder to hold `fe_users` records for this tenant (note its uid for step 4).
+- A sysfolder to hold `fe_users` records for this tenant (note its uid for step 3).
 - A sysfolder to hold this tenant's `sys_category` records, with three top-level
   categories acting as the parents for "Studiengang" / "Lehrgebiete" / "Expertise"
-  (note their uids for step 4; also feed the "Studiengang"/"Lehrgebiete"/"Expertise"
-  parent uids into step 3 if this is the only tenant using the extension).
+  (note their uids for step 3 - `degreeProgramParent`/`areasOfTeachingParent`/
+  `expertiseParent` scope both the frontend filter dropdowns *and* the BE
+  category tree-picker's mount point to this tenant's subtree).
 - A list page.
 - A separate detail page (its uid goes into `members.detailPid`).
 
-## 6. Insert the plugins
+## 5. Insert the plugins
 
 - On the list page: insert the **"Members: List"** plugin (`CType members_list`).
   Optionally enable "Show gender filter" in its FlexForm (hidden by default).
@@ -66,7 +71,7 @@ controller falls back to `0`/empty.
   This is required even though editors never navigate to it directly - Extbase
   needs a plugin instance on that page to bootstrap the `show` action.
 
-## 7. Verify
+## 6. Verify
 
 - Edit an `fe_users` record stored in the configured sysfolder: the
   "Hochschullehre" tab shows all new fields in two compact palettes; the

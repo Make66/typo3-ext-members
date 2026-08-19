@@ -11,11 +11,11 @@
 
 $EM_CONF[$_EXTKEY] = [
     'title' => 'Members',
-    'description' => 'Filterable frontend directory of Hochschullehre members (fe_users) with list and detail views',
+    'description' => 'Filterable frontend directory of Hochschullehre members (fe_users) with list and detail views. Configuration options in the sites config.yaml only.',
     'category' => 'plugin',
     'author' => 'Martin Keller',
     'author_email' => 'martin.keller@taketool.de',
-    'state' => 'beta',
+    'state' => 'stable',
     'uploadfolder' => 0,
     'createDirs' => '',
     'clearCacheOnLoad' => 1,

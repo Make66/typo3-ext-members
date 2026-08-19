@@ -1,8 +1,0 @@
-# cat=category/enable/10; type=string; label=sys_category uid: parent of "Studiengang" (Backend tree-picker root for tx_members_degree_program)
-categoryParentDegreeProgram =
-
-# cat=category/enable/20; type=string; label=sys_category uid: parent of "Lehrgebiete" (Backend tree-picker root for tx_members_areas_of_teaching)
-categoryParentAreasOfTeaching =
-
-# cat=category/enable/30; type=string; label=sys_category uid: parent of "Expertise" (Backend tree-picker root for tx_members_expertise)
-categoryParentExpertise =

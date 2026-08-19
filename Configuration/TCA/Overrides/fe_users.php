@@ -1,16 +1,12 @@
 <?php
 
-use TYPO3\CMS\Core\Configuration\ExtensionConfiguration;
 use TYPO3\CMS\Core\Utility\ExtensionManagementUtility;
-use TYPO3\CMS\Core\Utility\GeneralUtility;
 
 if (!defined('TYPO3')) {
     die('Access denied.');
 }
 
 call_user_func(function () {
-    $extConf = GeneralUtility::makeInstance(ExtensionConfiguration::class)->get('members');
-
     ExtensionManagementUtility::addTCAcolumns('fe_users', [
         'tx_members_highschool' => [
             'exclude' => true,
@@ -122,8 +118,11 @@ call_user_func(function () {
 
         // Category taxonomies - kept as compact as possible: no tree header, no
         // auto-expand, small fixed height. The BE tree-picker root ("startingPoints")
-        // is a single global value from ext_conf_template.txt, not a per-site setting -
-        // see Documentation/Architecture.md for why.
+        // is resolved per-site via core's "###SITE:path###" placeholder (TcaCategory /
+        // AbstractItemProvider::parseStartingPointsFromSiteConfiguration()), which reads
+        // $site->getConfiguration() for the site the record's pid belongs to - the same
+        // site.yaml "settings.members.*Parent" values MemberController reads. See
+        // Documentation/Architecture.md.
         'tx_members_degree_program' => [
             'exclude' => true,
             'label' => 'LLL:EXT:members/Resources/Private/Language/locallang_db.xlf:fe_users.tx_members_degree_program',
@@ -131,7 +130,7 @@ call_user_func(function () {
                 'type' => 'category',
                 'relationship' => 'oneToMany',
                 'treeConfig' => [
-                    'startingPoints' => (string)($extConf['categoryParentDegreeProgram'] ?? '0'),
+                    'startingPoints' => '###SITE:settings.members.degreeProgramParent###',
                     'appearance' => [
                         'showHeader' => false,
                         'expandAll' => false,
@@ -148,7 +147,7 @@ call_user_func(function () {
                 'type' => 'category',
                 'relationship' => 'oneToMany',
                 'treeConfig' => [
-                    'startingPoints' => (string)($extConf['categoryParentAreasOfTeaching'] ?? '0'),
+                    'startingPoints' => '###SITE:settings.members.areasOfTeachingParent###',
                     'appearance' => [
                         'showHeader' => false,
                         'expandAll' => false,
@@ -165,7 +164,7 @@ call_user_func(function () {
                 'type' => 'category',
                 'relationship' => 'oneToMany',
                 'treeConfig' => [
-                    'startingPoints' => (string)($extConf['categoryParentExpertise'] ?? '0'),
+                    'startingPoints' => '###SITE:settings.members.expertiseParent###',
                     'appearance' => [
                         'showHeader' => false,
                         'expandAll' => false,

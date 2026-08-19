@@ -29,10 +29,20 @@ class MemberController extends ActionController
         $this->siteSettings = $site?->getConfiguration()['settings']['members'] ?? [];
     }
 
+    /**
+     * Extbase plugin settings (TypoScript constants, TYPO3 v12 fallback - see
+     * Configuration/TypoScript/setup.typoscript) take precedence over the Site Set's
+     * settings (TYPO3 v13, see Configuration/Sets/Members/).
+     */
+    private function setting(string $key): int
+    {
+        return (int)($this->settings[$key] ?? 0) ?: (int)($this->siteSettings[$key] ?? 0);
+    }
+
     public function indexAction(): ResponseInterface
     {
-        $storagePid = (int)($this->siteSettings['feUsersStoragePid'] ?? 0);
-        $detailPid = (int)($this->settings['detailPid'] ?? 0) ?: (int)($this->siteSettings['detailPid'] ?? 0);
+        $storagePid = $this->setting('feUsersStoragePid');
+        $detailPid = $this->setting('detailPid');
         $members = $this->memberRepository->findAllInStorage($storagePid);
 
         $uriBuilder = $this->uriBuilder->reset()->setTargetPageUid($detailPid);
@@ -72,10 +82,10 @@ class MemberController extends ActionController
         }
 
         $this->view->assignMultiple([
-            'memberDataJson' => json_encode($memberData, JSON_THROW_ON_ERROR),
-            'degreeProgramCategoriesJson' => json_encode($this->groupByParent($degreeProgramCats), JSON_THROW_ON_ERROR),
-            'areasOfTeachingCategoriesJson' => json_encode($this->groupByParent($areasOfTeachingCats), JSON_THROW_ON_ERROR),
-            'expertiseCategoriesJson' => json_encode($this->groupByParent($expertiseCats), JSON_THROW_ON_ERROR),
+            'memberDataJson' => $this->dataIslandJson($memberData),
+            'degreeProgramCategoriesJson' => $this->dataIslandJson($this->groupByParent($degreeProgramCats)),
+            'areasOfTeachingCategoriesJson' => $this->dataIslandJson($this->groupByParent($areasOfTeachingCats)),
+            'expertiseCategoriesJson' => $this->dataIslandJson($this->groupByParent($expertiseCats)),
         ]);
 
         return $this->htmlResponse();
@@ -153,5 +163,22 @@ class MemberController extends ActionController
             $grouped[$entry['group']][] = ['uid' => $entry['uid'], 'title' => $entry['title']];
         }
         return $grouped;
+    }
+
+    /**
+     * JSON_UNESCAPED_SLASHES on purpose: this site's page rendering strips the "/" out of any
+     * "/>" it finds anywhere in the final HTML (a self-closing-tag cleanup that isn't aware of
+     * <script> boundaries), which turns json_encode()'s default "\/>"  escape into the illegal
+     * JSON escape "\>" - breaking JSON.parse() for any richtext field containing a self-closing
+     * tag like "<br/>". Leaving slashes unescaped means that same stripping only degrades
+     * "<br/>" to "<br>" in the decoded value - harmless - instead of corrupting the JSON.
+     * The "</script" replacement below is what would normally be prevented by escaping slashes:
+     * without it, richtext content containing a literal "</script" would prematurely close the
+     * surrounding data-island <script> tag.
+     */
+    private function dataIslandJson(array $data): string
+    {
+        $json = json_encode($data, JSON_THROW_ON_ERROR | JSON_UNESCAPED_SLASHES);
+        return str_ireplace('</script', '<\/script', $json);
     }
 }

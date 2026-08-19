@@ -1,0 +1,14 @@
+@import 'EXT:members/Configuration/Sets/Members/setup.typoscript'
+
+# TYPO3 v12 fallback for the members.* Site Set settings (Configuration/Sets/Members/settings.definitions.yaml
+# is v13-only): same values, configured via "Edit constants" on this static template instead. Only takes
+# effect where this template is included (v12 sites) - MemberController reads plugin.tx_members.settings
+# first and falls back to the Site Set's settings, so this is a no-op on v13 sites using the Set.
+plugin.tx_members.settings {
+    feUsersStoragePid = {$members.feUsersStoragePid}
+    sysCategoryStoragePid = {$members.sysCategoryStoragePid}
+    detailPid = {$members.detailPid}
+    degreeProgramParent = {$members.degreeProgramParent}
+    areasOfTeachingParent = {$members.areasOfTeachingParent}
+    expertiseParent = {$members.expertiseParent}
+}
