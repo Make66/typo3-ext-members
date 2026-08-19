@@ -95,7 +95,17 @@
             return;
         }
         var label = container.dataset.label || '';
-        var groups = Object.keys(groupedCategories).sort();
+
+        // Every category here shares the same configured taxonomy root (members.*Parent),
+        // so grouping by parent title would always produce exactly one, redundant group -
+        // flatten into a single alphabetical list instead of showing that group as a header.
+        var categories = [];
+        Object.keys(groupedCategories).forEach(function (groupTitle) {
+            categories = categories.concat(groupedCategories[groupTitle]);
+        });
+        categories.sort(function (a, b) {
+            return a.title.localeCompare(b.title);
+        });
 
         var html = '<div class="dropdown members-filter-dropdown-inner">' +
             '<button class="members-filter-dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false">' +
@@ -104,14 +114,9 @@
             '<ul class="dropdown-menu">' +
             '<li><a class="dropdown-item" href="#" data-taxonomy="' + taxonomyKey + '" data-cat="">' + escapeHtml(label) + '</a></li>';
 
-        groups.forEach(function (groupTitle) {
-            if (groupTitle) {
-                html += '<li><h6 class="dropdown-header">' + escapeHtml(groupTitle) + '</h6></li>';
-            }
-            groupedCategories[groupTitle].forEach(function (category) {
-                html += '<li><a class="dropdown-item" href="#" data-taxonomy="' + taxonomyKey + '" data-cat="' + category.uid + '">' +
-                    escapeHtml(category.title) + '</a></li>';
-            });
+        categories.forEach(function (category) {
+            html += '<li><a class="dropdown-item" href="#" data-taxonomy="' + taxonomyKey + '" data-cat="' + category.uid + '">' +
+                escapeHtml(category.title) + '</a></li>';
         });
 
         html += '</ul></div>';
@@ -163,7 +168,7 @@
 
         var counter = document.getElementById('members-filter-counter');
         if (counter) {
-            counter.textContent = visibleCount + ' / ' + cards.length;
+            counter.textContent = String(visibleCount);
         }
         var noData = document.getElementById('members-filter-no-data');
         if (noData) {
@@ -184,6 +189,11 @@
             if (!current) {
                 return;
             }
+
+            container.querySelectorAll('.dropdown-item').forEach(function (item) {
+                item.classList.toggle('active', !!state[taxonomy] && item.dataset.cat === state[taxonomy]);
+            });
+
             if (state[taxonomy]) {
                 var selected = container.querySelector('.dropdown-item[data-cat="' + state[taxonomy] + '"]');
                 current.textContent = selected ? selected.textContent : container.dataset.label;

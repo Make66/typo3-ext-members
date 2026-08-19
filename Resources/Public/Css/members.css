@@ -52,13 +52,49 @@
     gap: 0.5rem;
 }
 
+.members-filter-name,
+.members-filter-dropdown-toggle,
+.members-filter-reset,
+.members-filter-gender-btn {
+    padding: 0.375rem 0.75rem;
+    font-size: 1rem;
+    line-height: 1.5;
+    color: #212529;
+    background-color: #fff;
+    border: 1px solid #ced4da;
+    border-radius: 0.375rem;
+}
+
 .members-filter-name {
     min-width: 12rem;
 }
 
 .members-filter-gender-btn.active {
+    background-color: #212529;
+    border-color: #212529;
+    color: #fff;
+}
+
+/* Scoped to our filter dropdowns - .dropdown-item is a generic Bootstrap class
+   used site-wide (e.g. the navbar), so an unscoped rule would leak there too. */
+.members-filter-dropdown .dropdown-item.active {
+    background-color: #212529;
+    color: #fff;
+}
+
+.members-filter-counter {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 1.75rem;
+    height: 1.75rem;
+    padding: 0 0.5rem;
+    border-radius: 50rem;
+    background-color: rgba(0, 0, 0, 0.75);
+    color: #fff;
+    font-size: 0.85rem;
     font-weight: 700;
-    text-decoration: underline;
+    line-height: 1;
 }
 
 .members-filter-no-data {

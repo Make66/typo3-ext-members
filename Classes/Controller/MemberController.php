@@ -47,6 +47,10 @@ class MemberController extends ActionController
 
         $uriBuilder = $this->uriBuilder->reset()->setTargetPageUid($detailPid);
 
+        $degreeProgramParent = $this->setting('degreeProgramParent');
+        $areasOfTeachingParent = $this->setting('areasOfTeachingParent');
+        $expertiseParent = $this->setting('expertiseParent');
+
         $memberData = [];
         $degreeProgramCats = [];
         $areasOfTeachingCats = [];
@@ -76,9 +80,9 @@ class MemberController extends ActionController
                 'showUrl' => (string)$uriBuilder->uriFor('show', ['member' => $member], 'Member', 'members', 'Detail'),
             ];
 
-            $this->collectCategories($member->getDegreeProgram(), $degreeProgramCats);
-            $this->collectCategories($member->getAreasOfTeaching(), $areasOfTeachingCats);
-            $this->collectCategories($member->getExpertise(), $expertiseCats);
+            $this->collectCategories($member->getDegreeProgram(), $degreeProgramCats, $degreeProgramParent);
+            $this->collectCategories($member->getAreasOfTeaching(), $areasOfTeachingCats, $areasOfTeachingParent);
+            $this->collectCategories($member->getExpertise(), $expertiseCats, $expertiseParent);
         }
 
         $this->view->assignMultiple([
@@ -134,13 +138,17 @@ class MemberController extends ActionController
      * the "grouped by parent title" JSON shape consumed by membersController.js
      * (same technique as EXT:coaches' catsTotal/userCategories()).
      *
+     * $taxonomyParentUid is the site's configured taxonomy root (e.g.
+     * members.degreeProgramParent) - excluded even if a member has it directly
+     * assigned, since it represents the taxonomy itself, not a filterable value.
+     *
      * @param array<int, array{uid: int, title: string, group: string}> $collected
      */
-    private function collectCategories(ObjectStorage $categories, array &$collected): void
+    private function collectCategories(ObjectStorage $categories, array &$collected, int $taxonomyParentUid): void
     {
         foreach ($categories as $category) {
             $uid = $category->getUid();
-            if (isset($collected[$uid])) {
+            if ($uid === $taxonomyParentUid || isset($collected[$uid])) {
                 continue;
             }
             $parent = $category->getParent();
