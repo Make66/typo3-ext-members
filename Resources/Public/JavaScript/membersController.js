@@ -50,7 +50,7 @@
         }
     }
 
-    function memberCard(member) {
+    function memberCard(member, layout) {
         var card = document.createElement('div');
         card.className = 'members-card';
         card.dataset.uid = String(member.uid);
@@ -60,7 +60,11 @@
         card.dataset.expertise = JSON.stringify(member.expertiseIds || []);
         card.dataset.gender = member.gender || '';
 
-        var subtitle = [member.role, member.institut || member.highschool].filter(Boolean).join(' – ');
+        // "academy" layout (settings.layout, e.g. IAE fellows): position + institution instead of
+        // the Hochschullehre role/institute pair.
+        var subtitle = layout === 'academy'
+            ? [member.denomination, member.highschool].filter(Boolean).join(', ')
+            : [member.role, member.institut || member.highschool].filter(Boolean).join(' – ');
         var image = member.imageUrl
             ? '<img class="members-card-image" src="' + escapeHtml(member.imageUrl) + '" alt="" loading="lazy" />'
             : '<span class="members-card-image members-card-image-placeholder" aria-hidden="true"></span>';
@@ -81,10 +85,10 @@
         return div.innerHTML;
     }
 
-    function renderCards(container, members) {
+    function renderCards(container, members, layout) {
         var fragment = document.createDocumentFragment();
         members.forEach(function (member) {
-            fragment.appendChild(memberCard(member));
+            fragment.appendChild(memberCard(member, layout));
         });
         container.innerHTML = '';
         container.appendChild(fragment);
@@ -277,7 +281,13 @@
         var pluginEl = document.querySelector('.members-plugin');
         var genderFilterEnabled = !!pluginEl && pluginEl.dataset.showGenderFilter === '1';
 
-        renderCards(listContainer, members);
+        var layout = (pluginEl && pluginEl.dataset.layout) || 'default';
+        if (layout === 'academy') {
+            members.sort(function (a, b) {
+                return (a.lastName + ' ' + a.firstName).localeCompare(b.lastName + ' ' + b.firstName);
+            });
+        }
+        renderCards(listContainer, members, layout);
 
         TAXONOMIES.forEach(function (taxonomy) {
             var kebab = taxonomy.replace(/([A-Z])/g, '-$1').toLowerCase();

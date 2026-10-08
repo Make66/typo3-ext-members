@@ -22,6 +22,12 @@ return [
             'degreeProgram' => ['fieldName' => 'tx_members_degree_program'],
             'areasOfTeaching' => ['fieldName' => 'tx_members_areas_of_teaching'],
             'expertise' => ['fieldName' => 'tx_members_expertise'],
+            'status' => ['fieldName' => 'tx_members_status'],
+            'bio' => ['fieldName' => 'tx_members_bio'],
+            'honors' => ['fieldName' => 'tx_members_honors'],
+            'education' => ['fieldName' => 'tx_members_education'],
+            'publications' => ['fieldName' => 'tx_members_publications'],
+            'contact' => ['fieldName' => 'tx_members_contact'],
         ],
     ],
 ];

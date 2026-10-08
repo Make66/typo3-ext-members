@@ -48,6 +48,18 @@ class Member extends AbstractEntity
 
     protected string $gender = '';
 
+    protected string $status = '';
+
+    protected string $bio = '';
+
+    protected string $honors = '';
+
+    protected string $education = '';
+
+    protected string $publications = '';
+
+    protected string $contact = '';
+
     /** @var ObjectStorage<FileReference> */
     protected ObjectStorage $image;
 
@@ -230,6 +242,66 @@ class Member extends AbstractEntity
     public function setGender(string $gender): void
     {
         $this->gender = $gender;
+    }
+
+    public function getStatus(): string
+    {
+        return $this->status;
+    }
+
+    public function setStatus(string $status): void
+    {
+        $this->status = $status;
+    }
+
+    public function getBio(): string
+    {
+        return $this->bio;
+    }
+
+    public function setBio(string $bio): void
+    {
+        $this->bio = $bio;
+    }
+
+    public function getHonors(): string
+    {
+        return $this->honors;
+    }
+
+    public function setHonors(string $honors): void
+    {
+        $this->honors = $honors;
+    }
+
+    public function getEducation(): string
+    {
+        return $this->education;
+    }
+
+    public function setEducation(string $education): void
+    {
+        $this->education = $education;
+    }
+
+    public function getPublications(): string
+    {
+        return $this->publications;
+    }
+
+    public function setPublications(string $publications): void
+    {
+        $this->publications = $publications;
+    }
+
+    public function getContact(): string
+    {
+        return $this->contact;
+    }
+
+    public function setContact(string $contact): void
+    {
+        $this->contact = $contact;
     }
 
     /** @return ObjectStorage<FileReference> */

@@ -63,6 +63,36 @@
             <trans-unit id="fe_users.tx_members_expertise">
                 <source>Expertise</source>
             </trans-unit>
+            <trans-unit id="fe_users.tab.academy">
+                <source>Academy Profile</source>
+            </trans-unit>
+            <trans-unit id="fe_users.tx_members_status">
+                <source>Membership status</source>
+            </trans-unit>
+            <trans-unit id="fe_users.tx_members_status.fellow">
+                <source>Fellow</source>
+            </trans-unit>
+            <trans-unit id="fe_users.tx_members_status.lifetime">
+                <source>Lifetime Fellow</source>
+            </trans-unit>
+            <trans-unit id="fe_users.tx_members_status.deceased">
+                <source>In Memoriam</source>
+            </trans-unit>
+            <trans-unit id="fe_users.tx_members_bio">
+                <source>Bio and Research Interests</source>
+            </trans-unit>
+            <trans-unit id="fe_users.tx_members_honors">
+                <source>Positions and Honors</source>
+            </trans-unit>
+            <trans-unit id="fe_users.tx_members_education">
+                <source>Education (PhD)</source>
+            </trans-unit>
+            <trans-unit id="fe_users.tx_members_publications">
+                <source>Publications</source>
+            </trans-unit>
+            <trans-unit id="fe_users.tx_members_contact">
+                <source>Contact Information</source>
+            </trans-unit>
         </body>
     </file>
 </xliff>

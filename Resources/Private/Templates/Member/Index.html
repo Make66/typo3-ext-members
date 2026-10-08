@@ -1,7 +1,8 @@
 <html xmlns:f="http://typo3.org/ns/TYPO3/CMS/Fluid/ViewHelpers" data-namespace-typo3-fluid="true">
 <f:layout name="Default" />
 <f:section name="content">
-    <div class="members-plugin"
+    <div class="members-plugin members-layout-{f:if(condition: '{settings.layout} == \'academy\'', then: 'academy', else: 'default')}"
+         data-layout="{f:if(condition: '{settings.layout} == \'academy\'', then: 'academy', else: 'default')}"
          data-show-gender-filter="{f:if(condition: settings.showGenderFilter, then: '1', else: '0')}"
          data-gender-female="{f:translate(key: 'filter.gender.female')}"
          data-gender-male="{f:translate(key: 'filter.gender.male')}"
@@ -10,17 +11,20 @@
             <input type="search" id="members-filter-name" class="members-filter-name"
                    placeholder="{f:translate(key: 'filter.name.placeholder')}" />
 
-            <div id="members-filter-degree-program" class="members-filter-dropdown"
-                 data-taxonomy="degreeProgram"
-                 data-label="{f:translate(key: 'filter.degreeProgram.label')}"></div>
+            <f:if condition="{settings.layout} != 'academy'">
+                <div id="members-filter-degree-program" class="members-filter-dropdown"
+                     data-taxonomy="degreeProgram"
+                     data-label="{f:translate(key: 'filter.degreeProgram.label')}"></div>
 
-            <div id="members-filter-areas-of-teaching" class="members-filter-dropdown"
-                 data-taxonomy="areasOfTeaching"
-                 data-label="{f:translate(key: 'filter.areasOfTeaching.label')}"></div>
+                <div id="members-filter-areas-of-teaching" class="members-filter-dropdown"
+                     data-taxonomy="areasOfTeaching"
+                     data-label="{f:translate(key: 'filter.areasOfTeaching.label')}"></div>
 
-            <div id="members-filter-expertise" class="members-filter-dropdown"
-                 data-taxonomy="expertise"
-                 data-label="{f:translate(key: 'filter.expertise.label')}"></div>
+                <div id="members-filter-expertise" class="members-filter-dropdown"
+                     data-taxonomy="expertise"
+                     data-label="{f:translate(key: 'filter.expertise.label')}"></div>
+
+            </f:if>
 
             <f:if condition="{settings.showGenderFilter}">
                 <div id="members-filter-gender" class="members-filter-gender"></div>

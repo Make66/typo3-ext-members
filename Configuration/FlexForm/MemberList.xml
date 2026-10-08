@@ -8,6 +8,26 @@
                 </TCEforms>
                 <type>array</type>
                 <el>
+                    <settings.layout>
+                        <TCEforms>
+                            <label>LLL:EXT:members/Resources/Private/Language/locallang.xlf:flexform.layout</label>
+                            <config>
+                                <type>select</type>
+                                <renderType>selectSingle</renderType>
+                                <items>
+                                    <numIndex index="0">
+                                        <label>LLL:EXT:members/Resources/Private/Language/locallang.xlf:flexform.layout.default</label>
+                                        <value>default</value>
+                                    </numIndex>
+                                    <numIndex index="1">
+                                        <label>LLL:EXT:members/Resources/Private/Language/locallang.xlf:flexform.layout.academy</label>
+                                        <value>academy</value>
+                                    </numIndex>
+                                </items>
+                                <default>default</default>
+                            </config>
+                        </TCEforms>
+                    </settings.layout>
                     <settings.detailPid>
                         <TCEforms>
                             <label>LLL:EXT:members/Resources/Private/Language/locallang.xlf:flexform.detailPid</label>

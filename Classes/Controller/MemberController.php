@@ -73,6 +73,7 @@ class MemberController extends ActionController
                 'teachingProjectLink' => $member->getTeachingProjectLink(),
                 'austausch' => $member->getAustausch(),
                 'gender' => $member->getGender(),
+                'status' => $member->getStatus(),
                 'imageUrl' => $this->imageUrl($member->getImage()),
                 'degreeProgramIds' => $this->categoryIds($member->getDegreeProgram()),
                 'areasOfTeachingIds' => $this->categoryIds($member->getAreasOfTeaching()),

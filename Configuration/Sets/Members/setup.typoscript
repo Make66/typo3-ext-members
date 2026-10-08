@@ -1,4 +1,5 @@
 plugin.tx_members.view {
     templateRootPaths.0 = EXT:members/Resources/Private/Templates/
     layoutRootPaths.0 = EXT:members/Resources/Private/Layouts/
+    partialRootPaths.0 = EXT:members/Resources/Private/Partials/
 }

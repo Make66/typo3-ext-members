@@ -12,5 +12,11 @@ CREATE TABLE fe_users (
 	tx_members_austausch text,
 	tx_members_degree_program int(11) unsigned DEFAULT '0' NOT NULL,
 	tx_members_areas_of_teaching int(11) unsigned DEFAULT '0' NOT NULL,
-	tx_members_expertise int(11) unsigned DEFAULT '0' NOT NULL
+	tx_members_expertise int(11) unsigned DEFAULT '0' NOT NULL,
+	tx_members_status varchar(20) DEFAULT '' NOT NULL,
+	tx_members_bio text,
+	tx_members_honors text,
+	tx_members_education text,
+	tx_members_publications mediumtext,
+	tx_members_contact text
 );

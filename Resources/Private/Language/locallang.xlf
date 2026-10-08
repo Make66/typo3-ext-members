@@ -72,6 +72,39 @@
             <trans-unit id="show.profile">
                 <source>Profile</source>
             </trans-unit>
+            <trans-unit id="flexform.layout">
+                <source>Layout</source>
+            </trans-unit>
+            <trans-unit id="flexform.layout.default">
+                <source>Default (Higher Education Teaching)</source>
+            </trans-unit>
+            <trans-unit id="flexform.layout.academy">
+                <source>Academy (fellows directory)</source>
+            </trans-unit>
+            <trans-unit id="show.bio">
+                <source>Bio and Research Interests</source>
+            </trans-unit>
+            <trans-unit id="show.honors">
+                <source>Positions and Honors</source>
+            </trans-unit>
+            <trans-unit id="show.education">
+                <source>PhD</source>
+            </trans-unit>
+            <trans-unit id="show.publications">
+                <source>Publications</source>
+            </trans-unit>
+            <trans-unit id="show.contact">
+                <source>Contact Information</source>
+            </trans-unit>
+            <trans-unit id="show.email">
+                <source>Email</source>
+            </trans-unit>
+            <trans-unit id="show.status.lifetime">
+                <source>Lifetime Fellow</source>
+            </trans-unit>
+            <trans-unit id="show.status.deceased">
+                <source>In Memoriam</source>
+            </trans-unit>
         </body>
     </file>
 </xliff>

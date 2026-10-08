@@ -108,3 +108,33 @@
 .member-detail-links a {
     margin-right: 1rem;
 }
+
+/* "academy" layout (settings.layout = academy) */
+.member-detail-academy .member-detail-header {
+    display: flex;
+    gap: 1.5rem;
+    align-items: flex-start;
+    margin-bottom: 1.5rem;
+}
+
+.member-detail-academy .member-detail-image {
+    flex: 0 0 auto;
+    max-width: 200px;
+    height: auto;
+    border-radius: 0.25rem;
+}
+
+.member-detail-academy .member-detail-status {
+    margin-bottom: 0.25rem;
+    font-weight: 700;
+}
+
+.member-detail-academy section {
+    margin-bottom: 1.5rem;
+}
+
+@media (max-width: 575.98px) {
+    .member-detail-academy .member-detail-header {
+        flex-direction: column;
+    }
+}

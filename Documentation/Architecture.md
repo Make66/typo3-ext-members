@@ -185,3 +185,26 @@ single `settings.showGenderFilter` checkbox, default `0`. `Index.html` only
 renders the gender-filter markup when it's enabled; `membersController.js` reads
 the resulting `data-show-gender-filter` attribute and no-ops the gender check
 entirely when disabled.
+
+## Layouts: `default` (Hochschullehre) and `academy`
+
+Both plugins carry a `settings.layout` FlexForm select (`MemberList.xml`, and
+`MemberDetail.xml` for the Detail plugin, which had no FlexForm before):
+
+- `default` - the original Hochschullehre directory, unchanged. An existing
+  plugin instance without the field set behaves exactly as before.
+- `academy` - an academy/fellows directory (first used for the `iaoed` tenant,
+  International Academy of Education). The list hides the three taxonomy
+  dropdowns, sorts by last name and renders cards as "position, institution".
+  The detail view renders `Partials/Show/Academy.html`: photo, status badge,
+  email/profile links and the "Academy profile" fields.
+
+`Show.html` only dispatches to `Partials/Show/Default.html` (the former
+template body, moved verbatim) or `Partials/Show/Academy.html`.
+
+"Academy profile" `fe_users` fields (own BE tab): `tx_members_status`
+(`fellow`/`lifetime`/`deceased`), `tx_members_bio`, `tx_members_honors`,
+`tx_members_publications`, `tx_members_contact` (RTE), `tx_members_education`
+(plain text). Only `status` goes into the list's JSON data island - the long
+RTE fields are detail-view only, to keep the island small (69 fellows with
+publication lists would otherwise ship several hundred KB to every list view).

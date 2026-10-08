@@ -78,6 +78,46 @@
                 <source>Expertise</source>
                 <target>Expertise</target>
             </trans-unit>
+            <trans-unit id="fe_users.tab.academy">
+                <source>Academy Profile</source>
+                <target>Akademie-Profil</target>
+            </trans-unit>
+            <trans-unit id="fe_users.tx_members_status">
+                <source>Membership status</source>
+                <target>Mitgliedsstatus</target>
+            </trans-unit>
+            <trans-unit id="fe_users.tx_members_status.fellow">
+                <source>Fellow</source>
+                <target>Fellow</target>
+            </trans-unit>
+            <trans-unit id="fe_users.tx_members_status.lifetime">
+                <source>Lifetime Fellow</source>
+                <target>Lifetime Fellow</target>
+            </trans-unit>
+            <trans-unit id="fe_users.tx_members_status.deceased">
+                <source>In Memoriam</source>
+                <target>In Memoriam</target>
+            </trans-unit>
+            <trans-unit id="fe_users.tx_members_bio">
+                <source>Bio and Research Interests</source>
+                <target>Biografie und Forschungsinteressen</target>
+            </trans-unit>
+            <trans-unit id="fe_users.tx_members_honors">
+                <source>Positions and Honors</source>
+                <target>Positionen und Auszeichnungen</target>
+            </trans-unit>
+            <trans-unit id="fe_users.tx_members_education">
+                <source>Education (PhD)</source>
+                <target>Ausbildung (Promotion)</target>
+            </trans-unit>
+            <trans-unit id="fe_users.tx_members_publications">
+                <source>Publications</source>
+                <target>Publikationen</target>
+            </trans-unit>
+            <trans-unit id="fe_users.tx_members_contact">
+                <source>Contact Information</source>
+                <target>Kontaktinformationen</target>
+            </trans-unit>
         </body>
     </file>
 </xliff>

@@ -116,6 +116,77 @@ call_user_func(function () {
             ],
         ],
 
+        // "Academy profile" fields - used by the "academy" layout (settings.layout), e.g. the
+        // IAE fellows directory on the iaoed tenant. See Documentation/Architecture.md.
+        'tx_members_status' => [
+            'exclude' => true,
+            'label' => 'LLL:EXT:members/Resources/Private/Language/locallang_db.xlf:fe_users.tx_members_status',
+            'config' => [
+                'type' => 'select',
+                'renderType' => 'selectSingle',
+                'items' => [
+                    ['label' => '', 'value' => ''],
+                    ['label' => 'LLL:EXT:members/Resources/Private/Language/locallang_db.xlf:fe_users.tx_members_status.fellow', 'value' => 'fellow'],
+                    ['label' => 'LLL:EXT:members/Resources/Private/Language/locallang_db.xlf:fe_users.tx_members_status.lifetime', 'value' => 'lifetime'],
+                    ['label' => 'LLL:EXT:members/Resources/Private/Language/locallang_db.xlf:fe_users.tx_members_status.deceased', 'value' => 'deceased'],
+                ],
+            ],
+        ],
+        'tx_members_bio' => [
+            'exclude' => true,
+            'label' => 'LLL:EXT:members/Resources/Private/Language/locallang_db.xlf:fe_users.tx_members_bio',
+            'config' => [
+                'type' => 'text',
+                'rows' => 8,
+                'cols' => 40,
+                'enableRichtext' => true,
+                'richtextConfiguration' => 'default',
+            ],
+        ],
+        'tx_members_honors' => [
+            'exclude' => true,
+            'label' => 'LLL:EXT:members/Resources/Private/Language/locallang_db.xlf:fe_users.tx_members_honors',
+            'config' => [
+                'type' => 'text',
+                'rows' => 8,
+                'cols' => 40,
+                'enableRichtext' => true,
+                'richtextConfiguration' => 'default',
+            ],
+        ],
+        'tx_members_education' => [
+            'exclude' => true,
+            'label' => 'LLL:EXT:members/Resources/Private/Language/locallang_db.xlf:fe_users.tx_members_education',
+            'config' => [
+                'type' => 'text',
+                'rows' => 2,
+                'cols' => 40,
+                'enableRichtext' => false,
+            ],
+        ],
+        'tx_members_publications' => [
+            'exclude' => true,
+            'label' => 'LLL:EXT:members/Resources/Private/Language/locallang_db.xlf:fe_users.tx_members_publications',
+            'config' => [
+                'type' => 'text',
+                'rows' => 10,
+                'cols' => 40,
+                'enableRichtext' => true,
+                'richtextConfiguration' => 'default',
+            ],
+        ],
+        'tx_members_contact' => [
+            'exclude' => true,
+            'label' => 'LLL:EXT:members/Resources/Private/Language/locallang_db.xlf:fe_users.tx_members_contact',
+            'config' => [
+                'type' => 'text',
+                'rows' => 5,
+                'cols' => 40,
+                'enableRichtext' => true,
+                'richtextConfiguration' => 'default',
+            ],
+        ],
+
         // Category taxonomies - kept as compact as possible: no tree header, no
         // auto-expand, small fixed height. The BE tree-picker root ("startingPoints")
         // is resolved per-site via core's "###SITE:path###" placeholder (TcaCategory /
@@ -193,6 +264,9 @@ call_user_func(function () {
         '--div--;LLL:EXT:members/Resources/Private/Language/locallang_db.xlf:fe_users.tab.teaching,'
             . '--palette--;;members_identity,'
             . '--palette--;;members_teaching,'
+            . '--div--;LLL:EXT:members/Resources/Private/Language/locallang_db.xlf:fe_users.tab.academy,'
+            . 'tx_members_status, tx_members_bio, tx_members_honors, tx_members_education, '
+            . 'tx_members_publications, tx_members_contact,'
             . '--div--;LLL:EXT:members/Resources/Private/Language/locallang_db.xlf:fe_users.tab.categories,'
             . 'tx_members_degree_program, tx_members_areas_of_teaching, tx_members_expertise',
         '',

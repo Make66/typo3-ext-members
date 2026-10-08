@@ -90,6 +90,50 @@
                 <source>Profile</source>
                 <target>Profil</target>
             </trans-unit>
+            <trans-unit id="flexform.layout">
+                <source>Layout</source>
+                <target>Layout</target>
+            </trans-unit>
+            <trans-unit id="flexform.layout.default">
+                <source>Default (Higher Education Teaching)</source>
+                <target>Standard (Hochschullehre)</target>
+            </trans-unit>
+            <trans-unit id="flexform.layout.academy">
+                <source>Academy (fellows directory)</source>
+                <target>Akademie (Fellows-Verzeichnis)</target>
+            </trans-unit>
+            <trans-unit id="show.bio">
+                <source>Bio and Research Interests</source>
+                <target>Biografie und Forschungsinteressen</target>
+            </trans-unit>
+            <trans-unit id="show.honors">
+                <source>Positions and Honors</source>
+                <target>Positionen und Auszeichnungen</target>
+            </trans-unit>
+            <trans-unit id="show.education">
+                <source>PhD</source>
+                <target>Promotion</target>
+            </trans-unit>
+            <trans-unit id="show.publications">
+                <source>Publications</source>
+                <target>Publikationen</target>
+            </trans-unit>
+            <trans-unit id="show.contact">
+                <source>Contact Information</source>
+                <target>Kontakt</target>
+            </trans-unit>
+            <trans-unit id="show.email">
+                <source>Email</source>
+                <target>E-Mail</target>
+            </trans-unit>
+            <trans-unit id="show.status.lifetime">
+                <source>Lifetime Fellow</source>
+                <target>Lifetime Fellow</target>
+            </trans-unit>
+            <trans-unit id="show.status.deceased">
+                <source>In Memoriam</source>
+                <target>In Memoriam</target>
+            </trans-unit>
         </body>
     </file>
 </xliff>

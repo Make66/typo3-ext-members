@@ -44,5 +44,16 @@ call_user_func(function () {
         'members',
         'LLL:EXT:members/Resources/Private/Language/locallang.xlf:plugin.detail.description'
     );
+    ExtensionManagementUtility::addToAllTCAtypes(
+        'tt_content',
+        '--div--;Configuration,pi_flexform',
+        $detailPluginSignature,
+        'after:subheader'
+    );
+    ExtensionManagementUtility::addPiFlexFormValue(
+        '*',
+        'FILE:EXT:members/Configuration/FlexForm/MemberDetail.xml',
+        $detailPluginSignature
+    );
     $GLOBALS['TCA']['tt_content']['ctrl']['typeicon_classes'][$detailPluginSignature] = 'members-plugin-detail';
 });
