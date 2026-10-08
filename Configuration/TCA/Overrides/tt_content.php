@@ -20,7 +20,7 @@ call_user_func(function () {
     );
     ExtensionManagementUtility::addToAllTCAtypes(
         'tt_content',
-        '--div--;Configuration,pi_flexform',
+        '--div--;Configuration,pi_flexform,pages,recursive',
         $listPluginSignature,
         'after:subheader'
     );

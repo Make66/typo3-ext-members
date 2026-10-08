@@ -26,9 +26,9 @@ therefore:
 - disables `respectStoragePage` in `initializeObject()` (fe_users typically lives
   in a sysfolder outside the site's own page tree, so the default Extbase
   storage-page restriction wouldn't help anyway), and
-- exposes `findAllInStorage(int $storagePid)`, which applies an **explicit**
-  `pid = $storagePid` constraint instead - and **fails closed** (matches
-  `pid = -1`, i.e. nothing) when `$storagePid <= 0`, rather than falling back
+- exposes `findAllInStorage(array $storagePids)`, which applies an **explicit**
+  `pid IN ($storagePids)` constraint instead - and **fails closed** (matches
+  `pid = -1`, i.e. nothing) when no PID is `> 0`, rather than falling back
   to an unfiltered query. This matters because the plugin's TypoScript now
   auto-loads instance-wide via `ext_localconf.php` (see the "TYPO3 v12
   fallback" note below) and the CType is globally selectable - any tenant can
@@ -36,8 +36,10 @@ therefore:
   `members.feUsersStoragePid`, and must get an empty list, not every other
   tenant's members.
 
-`MemberController::indexAction()` always calls `findAllInStorage()` with the
-current site's `members.feUsersStoragePid` setting - never a bare `findAll()`.
+`MemberController::indexAction()` always calls `findAllInStorage()` - never a
+bare `findAll()` - with the List plugin's "Record Storage Page" (`tt_content.pages`,
+expanded by `recursive`) if the editor set one, else the current site's
+`members.feUsersStoragePid` setting.
 Skipping this would leak every tenant's members into every other tenant's list.
 
 ## Three category taxonomies

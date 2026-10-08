@@ -1,4 +1,6 @@
-.members-card[data-hidden] {
+/* Extra .members-plugin ancestor: must out-rank layout rules that set
+   .members-card's display (e.g. the academy card's display: flex). */
+.members-plugin .members-card[data-hidden] {
     display: none;
 }
 

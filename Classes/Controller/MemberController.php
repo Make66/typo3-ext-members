@@ -5,6 +5,8 @@ declare(strict_types=1);
 namespace Taketool\Members\Controller;
 
 use Psr\Http\Message\ResponseInterface;
+use TYPO3\CMS\Core\Domain\Repository\PageRepository;
+use TYPO3\CMS\Core\Utility\GeneralUtility;
 use TYPO3\CMS\Extbase\Annotation\IgnoreValidation;
 use TYPO3\CMS\Extbase\Mvc\Controller\ActionController;
 use TYPO3\CMS\Extbase\Persistence\ObjectStorage;
@@ -20,6 +22,7 @@ class MemberController extends ActionController
     public function __construct(
         private readonly MemberRepository $memberRepository,
         private readonly ImageService $imageService,
+        private readonly PageRepository $pageRepository,
     ) {
     }
 
@@ -41,9 +44,8 @@ class MemberController extends ActionController
 
     public function indexAction(): ResponseInterface
     {
-        $storagePid = $this->setting('feUsersStoragePid');
         $detailPid = $this->setting('detailPid');
-        $members = $this->memberRepository->findAllInStorage($storagePid);
+        $members = $this->memberRepository->findAllInStorage($this->storagePids());
 
         $uriBuilder = $this->uriBuilder->reset()->setTargetPageUid($detailPid);
 
@@ -101,6 +103,23 @@ class MemberController extends ActionController
     {
         $this->view->assign('member', $member);
         return $this->htmlResponse();
+    }
+
+    /**
+     * The content element's "Record Storage Page" (tt_content.pages, + "recursive") takes
+     * precedence; without one, fall back to the members.feUsersStoragePid setting.
+     *
+     * @return int[]
+     */
+    private function storagePids(): array
+    {
+        $data = $this->request->getAttribute('currentContentObject')?->data ?? [];
+        $pids = GeneralUtility::intExplode(',', (string)($data['pages'] ?? ''), true);
+        if ($pids === []) {
+            return [$this->setting('feUsersStoragePid')];
+        }
+        $depth = (int)($data['recursive'] ?? 0);
+        return $depth > 0 ? $this->pageRepository->getPageIdsRecursive($pids, $depth) : $pids;
     }
 
     private function imageUrl(ObjectStorage $image): ?string

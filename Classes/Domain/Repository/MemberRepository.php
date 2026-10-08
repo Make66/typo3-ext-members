@@ -24,14 +24,17 @@ class MemberRepository extends Repository
      * Never call findAll() directly - always scope to the current site's
      * members.feUsersStoragePid, or every tenant's members would leak into
      * each other's listing. Fails closed (matches nothing) rather than open
-     * when $storagePid isn't configured - the extension's TypoScript now
+     * when no storage PID is configured - the extension's TypoScript now
      * auto-loads instance-wide (see ext_localconf.php), so an unconfigured
      * site must render an empty list, not every tenant's members.
+     *
+     * @param int[] $storagePids
      */
-    public function findAllInStorage(int $storagePid): QueryResultInterface
+    public function findAllInStorage(array $storagePids): QueryResultInterface
     {
+        $storagePids = array_values(array_filter($storagePids, static fn(int $pid): bool => $pid > 0));
         $query = $this->createQuery();
-        $query->matching($query->equals('pid', $storagePid > 0 ? $storagePid : -1));
+        $query->matching($query->in('pid', $storagePids ?: [-1]));
         return $query->execute();
     }
 }
