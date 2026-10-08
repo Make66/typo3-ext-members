@@ -110,6 +110,43 @@
 }
 
 /* "academy" layout (settings.layout = academy) */
+.members-layout-academy .members-card {
+    display: flex;
+    flex-direction: column;
+    padding: 0;
+    overflow: hidden;
+    background-color: #fff;
+    border: 1px solid rgba(0, 0, 0, 0.08);
+    border-radius: 0.5rem;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08);
+    transition: box-shadow 0.2s ease, transform 0.2s ease;
+}
+
+.members-layout-academy .members-card:hover,
+.members-layout-academy .members-card:focus-within {
+    box-shadow: 0 0.5rem 1.25rem rgba(0, 0, 0, 0.14);
+    transform: translateY(-2px);
+}
+
+.members-layout-academy .members-card-link {
+    display: flex;
+    flex-direction: column;
+    flex: 1 1 auto;
+    padding-bottom: 1rem;
+    text-align: center;
+}
+
+.members-layout-academy .members-card-image {
+    float: none;
+    margin: 0 0 1rem;
+    border-radius: 0;
+}
+
+.members-layout-academy .members-card-name,
+.members-layout-academy .members-card-subtitle {
+    padding: 0 1rem;
+}
+
 .member-detail-academy .member-detail-header {
     display: flex;
     gap: 1.5rem;
