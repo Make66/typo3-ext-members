@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes" ?>
+<T3DataStructure>
+    <sheets>
+        <sDEF>
+            <ROOT>
+                <TCEforms>
+                    <sheetTitle>LLL:EXT:members/Resources/Private/Language/locallang.xlf:flexform.sheet.general</sheetTitle>
+                </TCEforms>
+                <type>array</type>
+                <el>
+                    <settings.layout>
+                        <TCEforms>
+                            <label>LLL:EXT:members/Resources/Private/Language/locallang.xlf:flexform.layout</label>
+                            <config>
+                                <type>select</type>
+                                <renderType>selectSingle</renderType>
+                                <items>
+                                    <numIndex index="0">
+                                        <label>LLL:EXT:members/Resources/Private/Language/locallang.xlf:flexform.layout.default</label>
+                                        <value>default</value>
+                                    </numIndex>
+                                    <numIndex index="1">
+                                        <label>LLL:EXT:members/Resources/Private/Language/locallang.xlf:flexform.layout.academy</label>
+                                        <value>academy</value>
+                                    </numIndex>
+                                </items>
+                                <default>default</default>
+                            </config>
+                        </TCEforms>
+                    </settings.layout>
+                </el>
+            </ROOT>
+        </sDEF>
+    </sheets>
+</T3DataStructure>

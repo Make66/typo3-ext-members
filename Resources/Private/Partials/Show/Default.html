@@ -1,0 +1,85 @@
+<html xmlns:f="http://typo3.org/ns/TYPO3/CMS/Fluid/ViewHelpers" data-namespace-typo3-fluid="true">
+    <article class="member-detail">
+        <header class="member-detail-header">
+            <h1><f:if condition="{member.denomination}">
+                <span class="member-detail-denomination">{member.denomination}</span>
+            </f:if>{member.firstName} {member.lastName}</h1>
+            <p class="member-detail-meta">
+                <f:if condition="{member.role}"><span>{member.role}</span></f:if>
+                <f:if condition="{member.institut}"><span>{member.institut}</span></f:if>
+                <f:if condition="{member.highschool}"><span>{member.highschool}</span></f:if>
+            </p>
+            <p class="member-detail-links">
+                <f:if condition="{member.linkedin}">
+                    <a href="{member.linkedin}" target="_blank" rel="noopener noreferrer">
+                        <f:translate key="show.linkedin" />
+                    </a>
+                </f:if>
+                <f:if condition="{member.profile}">
+                    <f:link.typolink parameter="{member.profile}" target="_blank">
+                        <f:translate key="show.profile" />
+                    </f:link.typolink>
+                </f:if>
+            </p>
+        </header>
+
+        <f:if condition="{member.superpower}">
+            <section class="member-detail-superpower">
+                <h2><f:translate key="show.superpower" /></h2>
+                <p>{member.superpower}</p>
+            </section>
+        </f:if>
+
+        <f:if condition="{member.teachingProject}">
+            <section class="member-detail-teaching-project">
+                <h2><f:translate key="show.teachingProject" /></h2>
+                <f:format.html>{member.teachingProject}</f:format.html>
+                <f:if condition="{member.teachingProjectLink}">
+                    <f:link.typolink parameter="{member.teachingProjectLink}" target="_blank">
+                        <f:translate key="show.teachingProjectLink" />
+                    </f:link.typolink>
+                </f:if>
+            </section>
+        </f:if>
+
+        <f:if condition="{member.austausch}">
+            <section class="member-detail-austausch">
+                <h2><f:translate key="show.austausch" /></h2>
+                <f:format.html>{member.austausch}</f:format.html>
+            </section>
+        </f:if>
+
+        <f:if condition="{member.degreeProgram -> f:count()} > 0">
+            <section class="member-detail-categories">
+                <h3><f:translate key="filter.degreeProgram.label" /></h3>
+                <ul>
+                    <f:for each="{member.degreeProgram}" as="category">
+                        <li>{category.title}</li>
+                    </f:for>
+                </ul>
+            </section>
+        </f:if>
+
+        <f:if condition="{member.areasOfTeaching -> f:count()} > 0">
+            <section class="member-detail-categories">
+                <h3><f:translate key="filter.areasOfTeaching.label" /></h3>
+                <ul>
+                    <f:for each="{member.areasOfTeaching}" as="category">
+                        <li>{category.title}</li>
+                    </f:for>
+                </ul>
+            </section>
+        </f:if>
+
+        <f:if condition="{member.expertise -> f:count()} > 0">
+            <section class="member-detail-categories">
+                <h3><f:translate key="filter.expertise.label" /></h3>
+                <ul>
+                    <f:for each="{member.expertise}" as="category">
+                        <li>{category.title}</li>
+                    </f:for>
+                </ul>
+            </section>
+        </f:if>
+    </article>
+</html>

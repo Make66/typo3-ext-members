@@ -1,0 +1,73 @@
+<html xmlns:f="http://typo3.org/ns/TYPO3/CMS/Fluid/ViewHelpers" data-namespace-typo3-fluid="true">
+    <article class="member-detail member-detail-academy">
+        <header class="member-detail-header">
+            <f:if condition="{member.image -> f:count()} > 0">
+                <f:for each="{member.image}" as="image" iteration="iterator">
+                    <f:if condition="{iterator.isFirst}">
+                        <f:image image="{image}" width="200c" height="200c" class="member-detail-image" alt="{member.firstName} {member.lastName}" />
+                    </f:if>
+                </f:for>
+            </f:if>
+            <div class="member-detail-header-text">
+                <h1>{member.firstName} {member.lastName}</h1>
+                <f:if condition="{member.status} == 'lifetime'">
+                    <p class="member-detail-status"><f:translate key="show.status.lifetime" /></p>
+                </f:if>
+                <f:if condition="{member.status} == 'deceased'">
+                    <p class="member-detail-status"><f:translate key="show.status.deceased" /></p>
+                </f:if>
+                <p class="member-detail-meta">
+                    <f:if condition="{member.role}"><span>{member.role}</span></f:if>
+                    <f:if condition="{member.denomination}"><span>{member.denomination}</span></f:if>
+                    <f:if condition="{member.institut}"><span>{member.institut}</span></f:if>
+                    <f:if condition="{member.highschool}"><span>{member.highschool}</span></f:if>
+                </p>
+                <p class="member-detail-links">
+                    <f:if condition="{member.email}">
+                        <f:link.email email="{member.email}"><f:translate key="show.email" /></f:link.email>
+                    </f:if>
+                    <f:if condition="{member.profile}">
+                        <f:link.typolink parameter="{member.profile}" target="_blank">
+                            <f:translate key="show.profile" />
+                        </f:link.typolink>
+                    </f:if>
+                </p>
+            </div>
+        </header>
+
+        <f:if condition="{member.bio}">
+            <section class="member-detail-bio">
+                <h2><f:translate key="show.bio" /></h2>
+                <f:format.html>{member.bio}</f:format.html>
+            </section>
+        </f:if>
+
+        <f:if condition="{member.honors}">
+            <section class="member-detail-honors">
+                <h2><f:translate key="show.honors" /></h2>
+                <f:format.html>{member.honors}</f:format.html>
+            </section>
+        </f:if>
+
+        <f:if condition="{member.education}">
+            <section class="member-detail-education">
+                <h2><f:translate key="show.education" /></h2>
+                <p><f:format.nl2br>{member.education}</f:format.nl2br></p>
+            </section>
+        </f:if>
+
+        <f:if condition="{member.publications}">
+            <section class="member-detail-publications">
+                <h2><f:translate key="show.publications" /></h2>
+                <f:format.html>{member.publications}</f:format.html>
+            </section>
+        </f:if>
+
+        <f:if condition="{member.contact}">
+            <section class="member-detail-contact">
+                <h2><f:translate key="show.contact" /></h2>
+                <f:format.html>{member.contact}</f:format.html>
+            </section>
+        </f:if>
+    </article>
+</html>
