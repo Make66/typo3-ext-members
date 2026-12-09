@@ -199,7 +199,7 @@ call_user_func(function () {
             'label' => 'LLL:EXT:members/Resources/Private/Language/locallang_db.xlf:fe_users.tx_members_degree_program',
             'config' => [
                 'type' => 'category',
-                'relationship' => 'oneToMany',
+                'relationship' => 'manyToMany',
                 'treeConfig' => [
                     'startingPoints' => '###SITE:settings.members.degreeProgramParent###',
                     'appearance' => [
@@ -216,7 +216,7 @@ call_user_func(function () {
             'label' => 'LLL:EXT:members/Resources/Private/Language/locallang_db.xlf:fe_users.tx_members_areas_of_teaching',
             'config' => [
                 'type' => 'category',
-                'relationship' => 'oneToMany',
+                'relationship' => 'manyToMany',
                 'treeConfig' => [
                     'startingPoints' => '###SITE:settings.members.areasOfTeachingParent###',
                     'appearance' => [
@@ -233,7 +233,7 @@ call_user_func(function () {
             'label' => 'LLL:EXT:members/Resources/Private/Language/locallang_db.xlf:fe_users.tx_members_expertise',
             'config' => [
                 'type' => 'category',
-                'relationship' => 'oneToMany',
+                'relationship' => 'manyToMany',
                 'treeConfig' => [
                     'startingPoints' => '###SITE:settings.members.expertiseParent###',
                     'appearance' => [
