@@ -20,6 +20,9 @@ class Member extends AbstractEntity
 {
     protected string $username = '';
 
+    /** Academic title (fe_users.title), e.g. "Prof. Dr." */
+    protected string $title = '';
+
     protected string $firstName = '';
 
     protected string $lastName = '';
@@ -102,6 +105,16 @@ class Member extends AbstractEntity
     public function setUsername(string $username): void
     {
         $this->username = $username;
+    }
+
+    public function getTitle(): string
+    {
+        return $this->title;
+    }
+
+    public function setTitle(string $title): void
+    {
+        $this->title = $title;
     }
 
     public function getFirstName(): string
