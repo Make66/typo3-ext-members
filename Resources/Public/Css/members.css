@@ -77,8 +77,52 @@
     color: #fff;
 }
 
-/* Scoped to our filter dropdowns - .dropdown-item is a generic Bootstrap class
-   used site-wide (e.g. the navbar), so an unscoped rule would leak there too. */
+/* Filter dropdown menus. Restates Bootstrap's dropdown basics with a higher specificity
+   (0,2,0+) so generic site/frame-layout rules such as ".frame-layout-mitglieder ul"
+   (display: flex) or "... ul li a" (pill buttons) can't force the menus open or restyle
+   the items. Scoped to our filter dropdowns - .dropdown-item is a generic Bootstrap
+   class used site-wide (e.g. the navbar), so an unscoped rule would leak there too. */
+.members-filter-dropdown .dropdown-menu {
+    display: none;
+    flex-wrap: nowrap;
+    gap: 0;
+    min-width: 16rem;
+    max-width: min(28rem, 90vw);
+    max-height: 60vh;
+    overflow-y: auto;
+    margin: 0;
+    padding: 0.5rem 0;
+    list-style: none;
+    font-size: 1rem;
+}
+
+.members-filter-dropdown .dropdown-menu.show {
+    display: block;
+}
+
+.members-filter-dropdown .dropdown-menu li {
+    display: block;
+}
+
+.members-filter-dropdown .dropdown-item {
+    display: block;
+    width: 100%;
+    padding: 0.3rem 1rem;
+    color: #212529;
+    background-color: transparent;
+    border-radius: 0;
+    box-shadow: none;
+    white-space: normal;
+    line-height: 1.35;
+    transition: none;
+}
+
+.members-filter-dropdown .dropdown-item:hover,
+.members-filter-dropdown .dropdown-item:focus {
+    color: #212529;
+    background-color: rgba(0, 0, 0, 0.06);
+}
+
 .members-filter-dropdown .dropdown-item.active {
     background-color: #212529;
     color: #fff;
@@ -109,6 +153,19 @@
 
 .member-detail-links a {
     margin-right: 1rem;
+}
+
+/* Plain bullet lists in the detail view (RTE lists + category lists), out-ranking
+   generic frame-layout rules such as ".frame-layout-mitglieder ul" (display: flex). */
+.member-detail section ul {
+    display: block;
+    list-style: disc;
+    margin: 0 0 1rem;
+    padding-left: 1.25rem;
+}
+
+.member-detail section ul li {
+    display: list-item;
 }
 
 /* "academy" layout (settings.layout = academy) */
