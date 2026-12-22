@@ -4,7 +4,7 @@
         <body>
             <trans-unit id="fe_users.tab.teaching">
                 <source>Higher Education Teaching</source>
-                <target>Hochschullehre</target>
+                <target>Lehre an Hochschulen</target>
             </trans-unit>
             <trans-unit id="fe_users.tab.categories">
                 <source>Categories</source>

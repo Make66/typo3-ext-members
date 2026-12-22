@@ -96,7 +96,7 @@
             </trans-unit>
             <trans-unit id="flexform.layout.default">
                 <source>Default (Higher Education Teaching)</source>
-                <target>Standard (Hochschullehre)</target>
+                <target>Standard (Lehre an Hochschulen)</target>
             </trans-unit>
             <trans-unit id="flexform.layout.academy">
                 <source>Academy (fellows directory)</source>
