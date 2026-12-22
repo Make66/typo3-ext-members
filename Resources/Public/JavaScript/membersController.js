@@ -1,5 +1,5 @@
 /**
- * Members (Hochschullehre) directory - client-side rendering & filtering.
+ * Members directory - client-side rendering & filtering.
  *
  * Mirrors EXT:coaches' coachesController.js technique: the server only ships
  * flat JSON data islands (#data-members + one grouped-by-parent-category-title
@@ -60,8 +60,8 @@
         card.dataset.expertise = JSON.stringify(member.expertiseIds || []);
         card.dataset.gender = member.gender || '';
 
-        // "academy" layout (settings.layout, e.g. IAE fellows): position + institution instead of
-        // the Hochschullehre role/institute pair.
+        // "academy" layout (settings.layout, e.g. a fellows directory): position + institution
+        // instead of the default layout's role/institute pair.
         var subtitle = layout === 'academy'
             ? [member.denomination, member.highschool].filter(Boolean).join(', ')
             : [member.role, member.institut || member.highschool].filter(Boolean).join(' – ');

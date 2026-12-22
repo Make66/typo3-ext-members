@@ -2,7 +2,7 @@
     "name": "taketool/members",
     "type": "typo3-cms-extension",
     "license": "GPL-2.0-or-later",
-    "description": "Filterable frontend directory of Hochschullehre members (fe_users) with list and detail views",
+    "description": "Filterable frontend directory of members (fe_users) with list and detail views",
     "authors": [
         {
             "name": "Martin Keller",

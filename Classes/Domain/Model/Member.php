@@ -10,7 +10,7 @@ use TYPO3\CMS\Extbase\DomainObject\AbstractEntity;
 use TYPO3\CMS\Extbase\Persistence\ObjectStorage;
 
 /**
- * Represents an fe_users record shown in the Members (Hochschullehre) directory.
+ * Represents an fe_users record shown in the Members directory.
  *
  * Extends AbstractEntity directly, not Extbase's own FrontendUser model - that
  * class was removed in TYPO3 v12 (see Documentation/Architecture.md). Only the

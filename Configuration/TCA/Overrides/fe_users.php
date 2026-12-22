@@ -116,8 +116,8 @@ call_user_func(function () {
             ],
         ],
 
-        // "Academy profile" fields - used by the "academy" layout (settings.layout), e.g. the
-        // IAE fellows directory on the iaoed tenant. See Documentation/Architecture.md.
+        // "Academy profile" fields - used by the "academy" layout (settings.layout),
+        // e.g. a fellows directory. See Documentation/Architecture.md.
         'tx_members_status' => [
             'exclude' => true,
             'label' => 'LLL:EXT:members/Resources/Private/Language/locallang_db.xlf:fe_users.tx_members_status',

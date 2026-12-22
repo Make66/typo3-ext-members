@@ -1,6 +1,6 @@
 # EXT:members - Tenant Onboarding
 
-Steps to bring a new tenant site (e.g. `hochschullehre`) onto the Members
+Steps to bring a new tenant site (e.g. `<tenant>`) onto the Members
 directory. See `Architecture.md` for the reasoning behind each mechanism.
 
 **TYPO3 version note:** step 3's `settings:` YAML block works identically on
@@ -31,7 +31,7 @@ apply the new `fe_users.tx_members_*` columns.
 
 ## 3. Configure the tenant site's settings
 
-Add to `config/sites/hochschullehre/config.yaml`:
+Add to `config/sites/<tenant>/config.yaml`:
 
 ```yaml
 dependencies:
@@ -74,7 +74,7 @@ list and the BE category fields would show the whole (unscoped) tree.
 ## 6. Verify
 
 - Edit an `fe_users` record stored in the configured sysfolder: the
-  "Hochschullehre" tab shows all new fields in two compact palettes; the
+  "Higher Education Teaching" tab shows all new fields in two compact palettes; the
   "Kategorien" tab shows the three compact category trees, scoped to the
   uids set in step 3; `company`/`name`/`country` are hidden.
 - Load the list page: member cards render, name search and all three category

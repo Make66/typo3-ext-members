@@ -1,9 +1,8 @@
 # EXT:members - Architecture
 
-Filterable frontend directory of `fe_users` records ("Members" / "Hochschullehre")
-with a list plugin and a separate detail plugin. Built for the taketools-com
-multi-tenant instance (~60 independent TYPO3 sites sharing one `fe_users` table),
-starting with the `hochschullehre` tenant. Modeled after `EXT:coaches`' JSON
+Filterable frontend directory of `fe_users` records
+with a list plugin and a separate detail plugin. Built for a multi-tenant
+instance (many independent TYPO3 sites sharing one `fe_users` table). Modeled after `EXT:coaches`' JSON
 data-island + vanilla-JS filtering technique, without a femanager dependency.
 
 ## Why `Member` extends `AbstractEntity`, not `FrontendUser`
@@ -151,7 +150,7 @@ native `fe_users` column (verified against `vendor/typo3/cms-frontend/Configurat
 and every installed extension's `fe_users.php` TCA override - none add them).
 Since a gender **filter** is required, this extension adds its own
 `tx_members_gender` select field instead - it stays **visible** in the new
-"Hochschullehre" tab, it's the data source for the filter.
+"Higher Education Teaching" tab, it's the data source for the filter.
 
 ## Two plugins, one controller, JSON-island + vanilla-JS filtering
 
@@ -188,15 +187,14 @@ renders the gender-filter markup when it's enabled; `membersController.js` reads
 the resulting `data-show-gender-filter` attribute and no-ops the gender check
 entirely when disabled.
 
-## Layouts: `default` (Hochschullehre) and `academy`
+## Layouts: `default` and `academy`
 
 Both plugins carry a `settings.layout` FlexForm select (`MemberList.xml`, and
 `MemberDetail.xml` for the Detail plugin, which had no FlexForm before):
 
-- `default` - the original Hochschullehre directory, unchanged. An existing
+- `default` - the original profile directory with taxonomy filters, unchanged. An existing
   plugin instance without the field set behaves exactly as before.
-- `academy` - an academy/fellows directory (first used for the `iaoed` tenant,
-  International Academy of Education). The list hides the three taxonomy
+- `academy` - an academy/fellows directory. The list hides the three taxonomy
   dropdowns, sorts by last name and renders cards as "position, institution".
   The detail view renders `Partials/Show/Academy.html`: photo, status badge,
   email/profile links and the "Academy profile" fields.
